@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdio.h>
 #include "raylib.h"
 #include "raymath.h"
 #include "inputHandler.h"
@@ -21,17 +22,17 @@ void HandlePlayerInput(Player* p)
 
 void UpdatePlayer(Player* p)
 {
-    bool collidingRight = p->entity->position.x + p->entity->dimensions.x >= 800;
-    bool collidingLeft = p->entity->position.x <= 0;
-    bool collidingUp = p->entity->position.y <= 0;
-    bool collidingDown = p->entity->position.y + p->entity->dimensions.y >= 450;
+    bool borderRight = p->entity->position.x + p->entity->dimensions.x >= 800;
+    bool borderLeft = p->entity->position.x <= 0;
+    bool borderUp = p->entity->position.y <= 0;
+    bool borderDown = p->entity->position.y + p->entity->dimensions.y >= 450;
 
-    if(collidingLeft && p->entity->direction.x < 0 || collidingRight && p->entity->dimensions.x > 0)
+    if(borderLeft && p->entity->direction.x < 0 || borderRight && p->entity->direction.x > 0)
     {
         p->entity->direction.x = 0;
     }
     
-    if(collidingUp && p->entity->direction.y < 0 || collidingDown && p->entity->direction.y > 0)
+    if(borderUp && p->entity->direction.y < 0 || borderDown && p->entity->direction.y > 0)
     {
         p->entity->direction.y = 0;
     }
