@@ -1,0 +1,23 @@
+#ifndef ENTITY_H
+#define ENTITY_H
+
+typedef struct Collision Collision;
+
+typedef struct Entity
+{
+    int id;
+    float speed;
+    Vector2 position;
+    Vector2 direction;
+    Vector2 dimensions;
+    Color color;
+    Rectangle collider;
+} Entity;
+
+Entity* CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Color color);
+bool CheckEntityCollision(Entity* e, Entity* other, Collision* col);
+void UpdateEntity(Entity* e);
+void DrawEntity(Entity* e);
+void DestroyEntity(Entity* e);
+
+#endif // ENTITY_H
