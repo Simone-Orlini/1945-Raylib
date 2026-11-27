@@ -12,6 +12,7 @@ typedef struct Entity
     Vector2 dimensions;
     Color color;
     Rectangle collider;
+    Texture2D texture;
 } Entity;
 
 Entity* CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Color color);

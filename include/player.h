@@ -3,33 +3,39 @@
 
 typedef struct Entity Entity;
 
+/// @brief Struct that defines the player
 typedef struct Player
 {
     Entity* entity;
+    bool IsShooting;
 } Player;
 
-/**
- * Creates a new Player
- * @param moveSpeed Movement speed of the player
- * @param startPosition The starting position of the player
- * @param dimensions The dimensions of the player
- */
+/// @brief Creates a new Player
+/// @param moveSpeed Movement speed of the player
+/// @param startPosition The starting position of the player
+/// @param dimensions The dimensions of the player
+/// @return Pointer to the new Player struct
 Player* InitPlayer(float moveSpeed, Vector2 startPosition, Vector2 dimensions);
 
-/**
- * Handles the player input through the handleInput methonds
- * @param p Affected player
- */
+/// @brief Handles the player input through the handleInput methonds
+/// @param p Affected player
 void HandlePlayerInput(Player* p);
 
+/// @brief 
+/// @param p 
+/// @param b 
+void PlayerShoot(Player* p, Bullet* b);
+
+/// @brief Updates the player
+/// @param p Player to update
 void UpdatePlayer(Player* p);
 
+/// @brief Draws the player on the screen
+/// @param p Player to draw
 void DrawPlayer(Player* p);
 
-/**
- * Destroys the player that is passed as a parameter
- * @param p Pointer to the player to destroy
- */
+/// @brief Destroys the player that is passed as a parameter
+/// @param p Pointer to the player to destroy
 void DestroyPlayer(Player* p);
 
 #endif // PLAYER_H

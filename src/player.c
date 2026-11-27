@@ -1,8 +1,8 @@
 #include <stdlib.h>
-#include <stdio.h>
 #include "raylib.h"
 #include "raymath.h"
 #include "inputHandler.h"
+#include "bullet.h"
 #include "entity.h"
 #include "player.h"
 
@@ -18,6 +18,15 @@ Player* InitPlayer(float moveSpeed, Vector2 startPosition, Vector2 dimensions)
 void HandlePlayerInput(Player* p)
 {
     p->entity->direction = Vector2Normalize(GetInputDirection());
+    
+    if(GetPlayerShot())
+    {
+        p->IsShooting = true;
+    }
+    else
+    {
+        p->IsShooting = false;
+    }
 }
 
 void UpdatePlayer(Player* p)
@@ -38,6 +47,11 @@ void UpdatePlayer(Player* p)
     }
 
     UpdateEntity(p->entity);
+}
+
+void PlayerShoot(Player* p, Bullet* b)
+{
+    ShootBullet(b, p->entity->position);
 }
 
 void DrawPlayer(Player* p)

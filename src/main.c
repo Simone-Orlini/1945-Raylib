@@ -11,7 +11,7 @@ int main(void)
     const int screenHeight = 450;
 
     Player* player = InitPlayer(100, (Vector2){screenWidth * 0.5f - 40, screenHeight * 0.5f - 40}, (Vector2){40, 60});
-    Bullet* testBullet = InitBullet(0, (Vector2){1, 0}, (Vector2){10, 10});
+    Bullet* testBullet = InitBullet(200, (Vector2){0, -1}, (Vector2){10, 10});
 
     InitWindow(screenWidth, screenHeight, "Window c:");
 
@@ -24,8 +24,14 @@ int main(void)
         // Input
         HandlePlayerInput(player);
 
+        if(player->IsShooting)
+        {
+            PlayerShoot(player, testBullet);
+        }
+
         // Update
         UpdatePlayer(player);
+        UpdateBullet(testBullet);
 
         // Draw
         //----------------------------------------------------------------------------------
@@ -34,7 +40,7 @@ int main(void)
             ClearBackground(RAYWHITE);
 
             DrawPlayer(player);
-            DrawEntity(testBullet->entity);
+            DrawBullet(testBullet);
 
         EndDrawing();
         //----------------------------------------------------------------------------------

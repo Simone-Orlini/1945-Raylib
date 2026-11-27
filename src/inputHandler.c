@@ -16,3 +16,8 @@ Vector2 GetInputDirection()
 
     return result;
 }
+
+bool GetPlayerShot()
+{
+    return IsKeyDown(KEY_SPACE);
+}
