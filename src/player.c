@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdio.h>
 #include "raylib.h"
 #include "raymath.h"
 #include "inputHandler.h"
@@ -31,22 +32,10 @@ void HandlePlayerInput(Player* p)
 
 void UpdatePlayer(Player* p)
 {
-    bool borderRight = p->entity->position.x + (p->entity->dimensions.x * p->entity->pivot.x) >= 800;
-    bool borderLeft = p->entity->position.x - (p->entity->pivot.x * p->entity->dimensions.x) <= 0;
-    bool borderUp = p->entity->position.y - (p->entity->pivot.y * p->entity->dimensions.y) <= 0;
-    bool borderDown = p->entity->position.y + (p->entity->dimensions.y * p->entity->pivot.y) >= 450;
-
-    if(borderLeft && p->entity->direction.x < 0 || borderRight && p->entity->direction.x > 0)
-    {
-        p->entity->direction.x = 0;
-    }
-    
-    if(borderUp && p->entity->direction.y < 0 || borderDown && p->entity->direction.y > 0)
-    {
-        p->entity->direction.y = 0;
-    }
-
     UpdateEntity(p->entity);
+
+    p->entity->position.x = Clamp(p->entity->position.x, p->entity->dimensions.x * p->entity->pivot.x, GetScreenWidth() - p->entity->dimensions.x * (1 - p->entity->pivot.x));
+    p->entity->position.y = Clamp(p->entity->position.y, p->entity->dimensions.y * p->entity->pivot.y, GetScreenHeight() - p->entity->dimensions.y * (1 - p->entity->pivot.y));
 }
 
 void PlayerShoot(Player* p, Bullet* b)

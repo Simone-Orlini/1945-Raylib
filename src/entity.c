@@ -26,10 +26,17 @@ Entity* CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Col
     newEntity->speed = speed;
     newEntity->collider = collider;
     newEntity->color = color;
+    newEntity->__hasTexture = false;
 
     printf("Allocated entity %d\n", newEntity->id);
 
     return newEntity;
+}
+
+void AssignTexture(Entity* e, char* texturePath)
+{
+    e->texture = LoadTexture(texturePath);
+    e->__hasTexture = true;
 }
 
 /**
@@ -77,12 +84,34 @@ void UpdateEntity(Entity* e)
     e->position.y += dir.y * e->speed * deltaTime;
 }
 
+/// @brief 
+/// @param e 
+/// @return 
+Vector2 calculateDrawPosition(Entity* e)
+{
+    // Maybe there is a better way to do this then to calculate the pivot offset ¯\_(ツ)_/¯
+    return (Vector2){e->position.x - (e->dimensions.x * e->pivot.x), e->position.y - (e->dimensions.y * e->pivot.y)};
+}
+
 /// @brief Draws a rectangle (for now) of the dimensions, position and color of the Entity that has been passed in
 /// @param e Entity to draw
 /// 
 void DrawEntity(Entity* e)
 {
-    DrawRectangle(e->position.x - (e->dimensions.x * e->pivot.x), e->position.y - (e->dimensions.y * e->pivot.y), e->dimensions.x, e->dimensions.y, e->color);
+    if(!e->__hasTexture)
+    {
+        DrawRectangle(e->position.x - (e->dimensions.x * e->pivot.x), e->position.y - (e->dimensions.y * e->pivot.y), e->dimensions.x, e->dimensions.y, e->color);
+        return;
+    }
+
+    Rectangle textureRec = (Rectangle){6.f, 411.f, e->dimensions.x, e->dimensions.y};
+    DrawTextureRec(e->texture, textureRec, calculateDrawPosition(e), WHITE);
+}
+
+void DrawEntityHitbox(Entity* e)
+{
+    Vector2 drawPosition = calculateDrawPosition(e);
+    DrawRectangleLines(drawPosition.x, drawPosition.y, e->dimensions.x, e->dimensions.y, RED);
 }
 
 /**
@@ -92,5 +121,11 @@ void DrawEntity(Entity* e)
 void DestroyEntity(Entity* e)
 {
     printf("Unloaded entity %d from memory\n", e->id);
+    
+    if(e->__hasTexture)
+    {
+        UnloadTexture(e->texture);
+    }
+    
     free(e);
 }
