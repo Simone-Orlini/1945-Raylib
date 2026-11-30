@@ -31,10 +31,10 @@ void HandlePlayerInput(Player* p)
 
 void UpdatePlayer(Player* p)
 {
-    bool borderRight = p->entity->position.x + p->entity->dimensions.x >= 800;
-    bool borderLeft = p->entity->position.x <= 0;
-    bool borderUp = p->entity->position.y <= 0;
-    bool borderDown = p->entity->position.y + p->entity->dimensions.y >= 450;
+    bool borderRight = p->entity->position.x + (p->entity->dimensions.x * p->entity->pivot.x) >= 800;
+    bool borderLeft = p->entity->position.x - (p->entity->pivot.x * p->entity->dimensions.x) <= 0;
+    bool borderUp = p->entity->position.y - (p->entity->pivot.y * p->entity->dimensions.y) <= 0;
+    bool borderDown = p->entity->position.y + (p->entity->dimensions.y * p->entity->pivot.y) >= 450;
 
     if(borderLeft && p->entity->direction.x < 0 || borderRight && p->entity->direction.x > 0)
     {
@@ -51,7 +51,8 @@ void UpdatePlayer(Player* p)
 
 void PlayerShoot(Player* p, Bullet* b)
 {
-    ShootBullet(b, p->entity->position);
+    Vector2 shootPosition = (Vector2){p->entity->position.x, p->entity->position.y - (p->entity->dimensions.y * p->entity->pivot.y)};
+    ShootBullet(b, shootPosition);
 }
 
 void DrawPlayer(Player* p)

@@ -10,7 +10,7 @@ int main(void)
     const int screenWidth = 800;
     const int screenHeight = 450;
 
-    Player* player = InitPlayer(100, (Vector2){screenWidth * 0.5f - 40, screenHeight * 0.5f - 40}, (Vector2){40, 60});
+    Player* player = InitPlayer(100, (Vector2){screenWidth * 0.5f, screenHeight * 0.5f}, (Vector2){40, 60});
     Bullet* testBullet = InitBullet(200, (Vector2){0, -1}, (Vector2){10, 10});
 
     InitWindow(screenWidth, screenHeight, "Window c:");

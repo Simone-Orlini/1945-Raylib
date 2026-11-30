@@ -7,9 +7,12 @@ typedef struct Entity
 {
     int id;
     float speed;
+    float halfWidth;
+    float halfHeight;
     Vector2 position;
     Vector2 direction;
     Vector2 dimensions;
+    Vector2 pivot;
     Color color;
     Rectangle collider;
     Texture2D texture;

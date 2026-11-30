@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include "raylib.h"
 #include "utilities.h"
@@ -16,12 +17,17 @@ Entity* CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Col
     Entity* newEntity = malloc(sizeof(Entity));
 
     newEntity->id = GetEntityId();
-    newEntity->position = startPosition;
+    newEntity->pivot = (Vector2){0.5f, 0.5f};
+    newEntity->direction = (Vector2){0, 0};
+    newEntity->position = (Vector2){startPosition.x, startPosition.y};
     newEntity->dimensions = dimensions;
+    newEntity->halfWidth = dimensions.x * 0.5f;
+    newEntity->halfHeight = dimensions.y * 0.5f;
     newEntity->speed = speed;
     newEntity->collider = collider;
     newEntity->color = color;
-    newEntity->direction = (Vector2){0, 0};
+
+    printf("Allocated entity %d\n", newEntity->id);
 
     return newEntity;
 }
@@ -45,15 +51,23 @@ bool CheckEntityCollision(Entity* e, Entity* other, Collision* col)
     return collision;
 }
 
-Vector2 GetHalfDimensions(Entity e)
+/// @brief Changes the entity's pivot. The new pivot memebers must be between 0 and 1
+/// @param e Entity to modify
+/// @param newPivot New pivot values
+/// @return Success
+bool ChangeEntityPivot(Entity* e, Vector2 newPivot)
 {
-    return (Vector2){e.dimensions.x * 0.5f, e.dimensions.y * 0.5f};
+    if(newPivot.x < 0 || newPivot.x > 1) return false;
+    if(newPivot.y < 0 || newPivot.y > 1) return false;
+
+    e->pivot = newPivot;
+    e->position = (Vector2){e->position.x * e->dimensions.x * newPivot.x, e->position.y * e->dimensions.y};
+
+    return true;
 }
 
-/**
- * Updates the entity position by it's direction and speed
- * @param e Entity to update
- */
+/// @brief Updates the entity position by it's direction and speed
+/// @param e Entity to update
 void UpdateEntity(Entity* e)
 {
     float deltaTime = GetFrameTime();
@@ -63,20 +77,20 @@ void UpdateEntity(Entity* e)
     e->position.y += dir.y * e->speed * deltaTime;
 }
 
-/**
- * Draws a rectangle (for now) of the dimensions, position and color of the Entity that has been passed in
- * @param e Entity to draw
- */
+/// @brief Draws a rectangle (for now) of the dimensions, position and color of the Entity that has been passed in
+/// @param e Entity to draw
+/// 
 void DrawEntity(Entity* e)
 {
-    DrawRectangle(e->position.x, e->position.y, e->dimensions.x, e->dimensions.y, e->color);
+    DrawRectangle(e->position.x - (e->dimensions.x * e->pivot.x), e->position.y - (e->dimensions.y * e->pivot.y), e->dimensions.x, e->dimensions.y, e->color);
 }
 
 /**
- * Frees the memory allocated to the passed entity
+ * Frees the memory allocated by the passed entity
  * @param e Entity to destroy
  */
 void DestroyEntity(Entity* e)
 {
+    printf("Unloaded entity %d from memory\n", e->id);
     free(e);
 }
