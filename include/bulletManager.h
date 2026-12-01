@@ -11,8 +11,9 @@ typedef struct BulletManager
 } BulletManager;
 
 
-BulletManager* InitBulletManager();
+BulletManager* InitBulletManager(int bulletCount);
 Bullet* PopBullet(BulletManager* bulletManager);
-void PushBullet(BulletManager* bulletManager, Bullet* b);
+bool PushBullet(BulletManager* bulletManager, Bullet* b);
+void DestroyBulletManager(BulletManager* bm);
 
 #endif // BULLT_MNGR

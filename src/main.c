@@ -11,8 +11,8 @@ int main(void)
     const int screenWidth = 800;
     const int screenHeight = 450;
 
-    BulletManager* bulletManager = InitBulletManager();
-    Player* player = InitPlayer(100, (Vector2){screenWidth * 0.5f, screenHeight * 0.5f}, (Vector2){61, 44});
+    BulletManager* bulletManager = InitBulletManager(10);
+    Player* player = InitPlayer(100, (Vector2){screenWidth * 0.5f, screenHeight * 0.5f}, (Vector2){61, 44}, 0.5f);
 
     InitWindow(screenWidth, screenHeight, "Window c:");
 

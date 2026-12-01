@@ -47,11 +47,10 @@ void UpdatePlayer(Player* p)
     p->entity->position.y = Clamp(p->entity->position.y, p->entity->dimensions.y * p->entity->pivot.y, GetScreenHeight() - p->entity->dimensions.y * (1 - p->entity->pivot.y));
 }
 
-void PlayerShoot(Player* p, BulletManager* bulletManager)
+void PlayerShoot(Player* p, Bullet* b)
 {
     if(p->__timeToShoot <= 0)
     {
-        Bullet* b = PopBullet(bulletManager);
         Vector2 shootPosition = (Vector2){p->entity->position.x, p->entity->position.y - (p->entity->dimensions.y * p->entity->pivot.y)};
         ShootBullet(b, shootPosition);
     }

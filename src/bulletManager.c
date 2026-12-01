@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include <stdbool.h>
 #include "raylib.h"
 #include "bulletManager.h"
 
@@ -13,16 +15,18 @@ BulletManager* InitBulletManager(int bulletCount)
     {
         bm->bullets[i] = InitBullet(200, (Vector2){0, -1}, (Vector2){10, 10});
     }
+
+    return bm;
 }
 
-bool PopBullet(BulletManager* bulletManager, Bullet* bullet)
+Bullet* PopBullet(BulletManager* bulletManager)
 {
     if(bulletManager->availableBulletCount <= 0) return false;
     
-    bullet = bulletManager->bullets[bulletManager->availableBulletCount - 1];
+    Bullet* result = bulletManager->bullets[bulletManager->availableBulletCount - 1];
     --bulletManager->availableBulletCount;
 
-    return true;
+    return result;
 }
 
 bool PushBullet(BulletManager* bulletManager, Bullet* b)

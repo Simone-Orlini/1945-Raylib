@@ -16,8 +16,9 @@ typedef struct Player
 /// @param moveSpeed Movement speed of the player
 /// @param startPosition The starting position of the player
 /// @param dimensions The dimensions of the player
+/// @param fireRate Rate of fire of the player
 /// @return Pointer to the new Player struct
-Player* InitPlayer(float moveSpeed, Vector2 startPosition, Vector2 dimensions);
+Player* InitPlayer(float moveSpeed, Vector2 startPosition, Vector2 dimensions, float fireRate);
 
 /// @brief Handles the player input through the handleInput methonds
 /// @param p Affected player
