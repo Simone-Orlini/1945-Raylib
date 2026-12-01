@@ -22,8 +22,11 @@ BulletManager* InitBulletManager(int bulletCount)
 Bullet* PopBullet(BulletManager* bulletManager)
 {
     if(bulletManager->availableBulletCount <= 0) return false;
+
+    int index = bulletManager->availableBulletCount - 1;
     
-    Bullet* result = bulletManager->bullets[bulletManager->availableBulletCount - 1];
+    Bullet* result = bulletManager->bullets[index];
+    bulletManager->bullets[index] = NULL;
     --bulletManager->availableBulletCount;
 
     return result;
@@ -34,6 +37,7 @@ bool PushBullet(BulletManager* bulletManager, Bullet* b)
     if(bulletManager->availableBulletCount == bulletManager->totalBullets) return false;
     
     ++bulletManager->availableBulletCount;
+    bulletManager->bullets[bulletManager->availableBulletCount - 1] = b;
     
     return true;
 }
