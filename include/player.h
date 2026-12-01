@@ -8,6 +8,7 @@ typedef struct Player
 {
     Entity* entity;
     float fireRate;
+    float __timeToShoot;
     bool IsShooting;
 } Player;
 

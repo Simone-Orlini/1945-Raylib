@@ -2,6 +2,7 @@
 #include "entity.h"
 #include "bullet.h"
 #include "player.h"
+#include "bulletManager.h"
 
 int main(void)
 {
@@ -10,8 +11,8 @@ int main(void)
     const int screenWidth = 800;
     const int screenHeight = 450;
 
+    BulletManager* bulletManager = InitBulletManager();
     Player* player = InitPlayer(100, (Vector2){screenWidth * 0.5f, screenHeight * 0.5f}, (Vector2){61, 44});
-    Bullet* testBullet = InitBullet(200, (Vector2){0, -1}, (Vector2){10, 10});
 
     InitWindow(screenWidth, screenHeight, "Window c:");
 
@@ -28,12 +29,13 @@ int main(void)
 
         if(player->IsShooting)
         {
-            PlayerShoot(player, testBullet);
+            Bullet* b = PopBullet(bulletManager);
+            PlayerShoot(player, b);
         }
 
         // Update
         UpdatePlayer(player);
-        UpdateBullet(testBullet);
+        // UpdateBullet(b);
 
         // Draw
         //----------------------------------------------------------------------------------
@@ -43,14 +45,13 @@ int main(void)
 
             DrawEntityHitbox(player->entity);
             DrawPlayer(player);
-            DrawBullet(testBullet);
 
         EndDrawing();
         //----------------------------------------------------------------------------------
     }
 
     DestroyPlayer(player);
-    DestroyBullet(testBullet);
+    DestroyBulletManager(bulletManager);
 
     // De-Initialization
     //--------------------------------------------------------------------------------------
