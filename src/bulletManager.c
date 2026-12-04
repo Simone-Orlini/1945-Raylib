@@ -21,7 +21,7 @@ BulletManager* InitBulletManager(int bulletCount)
 
 Bullet* PopBullet(BulletManager* bulletManager)
 {
-    if(bulletManager->availableBulletCount <= 0) return false;
+    if(bulletManager->availableBulletCount <= 0) return NULL;
 
     int index = bulletManager->availableBulletCount - 1;
     
