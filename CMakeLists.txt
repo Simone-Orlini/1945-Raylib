@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 4.0)
+project(1945-Raylib LANGUAGES C)
+
+file(GLOB_RECURSE SOURCES src/*.c)
+add_executable(1945 ${SOURCES})
+
+target_include_directories(1945 PRIVATE "${CMAKE_SOURCE_DIR}/include")
+target_link_libraries(1945 PRIVATE "${CMAKE_SOURCE_DIR}/lib/raylibdll.lib")
+
+add_custom_command(
+    TARGET 1945 POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/lib/raylib.dll"
+        "$<TARGET_FILE_DIR:1945>/raylib.dll"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/lib/raylibdll.lib"
+        "$<TARGET_FILE_DIR:1945>/raylibdll.lib"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/assets"
+        "$<TARGET_FILE_DIR:1945>/assets"
+)
