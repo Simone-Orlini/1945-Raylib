@@ -1,10 +1,10 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-typedef struct Entity Entity;
+#include "entity.h"
 
 /// @brief Struct that defines the player
-typedef struct Player
+typedef struct
 {
     Entity* entity;
     float fireRate;
@@ -13,12 +13,12 @@ typedef struct Player
 } Player;
 
 /// @brief Creates a new Player
+/// @param p Player to initialize
 /// @param moveSpeed Movement speed of the player
 /// @param startPosition The starting position of the player
 /// @param dimensions The dimensions of the player
 /// @param fireRate Rate of fire of the player
-/// @return Pointer to the new Player struct
-Player* InitPlayer(float moveSpeed, Vector2 startPosition, Vector2 dimensions, float fireRate);
+void InitPlayer(Player* p, float moveSpeed, Vector2 startPosition, Vector2 dimensions, float fireRate);
 
 /// @brief Handles the player input through the handleInput methonds
 /// @param p Affected player

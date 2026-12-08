@@ -1,7 +1,7 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-typedef struct Entity Entity;
+#include "entity.h"
 
 /// @brief Struct that contains the entities that have collided
 typedef struct Collision

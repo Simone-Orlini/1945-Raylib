@@ -28,8 +28,6 @@ Entity* CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Col
     newEntity->color = color;
     newEntity->__hasTexture = false;
 
-    printf("Allocated entity %d\n", newEntity->id);
-
     return newEntity;
 }
 

@@ -2,18 +2,24 @@
 #define BULLT_MNGR
 
 #include "bullet.h"
+#include "list.h"
 
-typedef struct BulletManager
+typedef struct 
 {
-    Bullet** bullets;
-    int availableBulletCount;
-    int totalBullets;
+    Bullet** Bullets;
+    List ActiveBullets;
+    int AvailableBulletCount;
+    int TotalBullets;
 } BulletManager;
 
 
-BulletManager* InitBulletManager(int bulletCount);
+void InitBulletManager(BulletManager* bulletManager, int bulletCount);
 Bullet* PopBullet(BulletManager* bulletManager);
 bool PushBullet(BulletManager* bulletManager, Bullet* b);
-void DestroyBulletManager(BulletManager* bm);
+Bullet* BulletManagerActivateBullet(BulletManager* bulletManager);
+void BulletManagerDeactivateBullet(BulletManager* bulletManager, int index);
+void BulletManagerUpdate(BulletManager* bulletManager);
+void BulletManagerDraw(BulletManager* bulletManager);
+void DestroyBulletManager(BulletManager* bulletManager);
 
 #endif // BULLT_MNGR

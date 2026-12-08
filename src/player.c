@@ -8,25 +8,19 @@
 #include "entity.h"
 #include "player.h"
 
-Player* InitPlayer(float moveSpeed, Vector2 startPosition, Vector2 dimensions, float fireRate)
+void InitPlayer(Player* p, float moveSpeed, Vector2 startPosition, Vector2 dimensions, float fireRate)
 {
-    Player* p = malloc(sizeof(Player));
-
     p->entity = CreateEntity(moveSpeed, startPosition, dimensions, BLACK);
-
     p->fireRate = fireRate;
-
-    return p;
 }
 
 void HandlePlayerInput(Player* p)
 {
     p->entity->direction = Vector2Normalize(GetInputDirection());
     
-    if(GetPlayerShot())
+    if(GetPlayerShot() && p->__timeToShoot <= 0)
     {
         p->IsShooting = true;
-        p->__timeToShoot = p->fireRate;
     }
     else
     {
@@ -49,10 +43,13 @@ void UpdatePlayer(Player* p)
 
 void PlayerShoot(Player* p, Bullet* b)
 {
+    p->IsShooting = false;
     if(p->__timeToShoot <= 0)
     {
         Vector2 shootPosition = (Vector2){p->entity->position.x, p->entity->position.y - (p->entity->dimensions.y * p->entity->pivot.y)};
+        printf("Shoot position: {%f, %f}\n", shootPosition.x, shootPosition.y);
         ShootBullet(b, shootPosition);
+        p->__timeToShoot = p->fireRate;
     }
 }
 

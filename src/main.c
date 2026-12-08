@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "raylib.h"
 #include "entity.h"
 #include "bullet.h"
@@ -11,31 +12,37 @@ int main(void)
     const int screenWidth = 800;
     const int screenHeight = 450;
 
-    BulletManager* bulletManager = InitBulletManager(10);
-    Player* player = InitPlayer(100, (Vector2){screenWidth * 0.5f, screenHeight * 0.5f}, (Vector2){61, 44}, 0.5f);
+    BulletManager bulletManager;
+    InitBulletManager(&bulletManager, 10);
+    Player player;
+    InitPlayer(&player, 100, (Vector2){screenWidth * 0.5f, screenHeight * 0.5f}, (Vector2){61, 44}, 0.3f);
 
     InitWindow(screenWidth, screenHeight, "Window c:");
 
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
 
-    AssignTexture(player->entity, "./assets/1945_atlas.png");
+    AssignTexture(player.entity, "./assets/1945_atlas.png");
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
     {       
         // Input
-        HandlePlayerInput(player);
+        HandlePlayerInput(&player);
 
-        if(player->IsShooting)
+        if(player.IsShooting)
         {
-            Bullet* b = PopBullet(bulletManager);
-            PlayerShoot(player, b);
+            Bullet* b = BulletManagerActivateBullet(&bulletManager);
+            if(b != NULL)
+            {
+                printf("Player shoot!\n");
+                PlayerShoot(&player, b);
+            }
         }
 
         // Update
-        UpdatePlayer(player);
-        // UpdateBullet(b);
+        UpdatePlayer(&player);
+        BulletManagerUpdate(&bulletManager);
 
         // Draw
         //----------------------------------------------------------------------------------
@@ -43,15 +50,16 @@ int main(void)
 
             ClearBackground(RAYWHITE);
 
-            DrawEntityHitbox(player->entity);
-            DrawPlayer(player);
+            DrawEntityHitbox(player.entity);
+            DrawPlayer(&player);
+            BulletManagerDraw(&bulletManager);
 
         EndDrawing();
         //----------------------------------------------------------------------------------
     }
 
-    DestroyPlayer(player);
-    DestroyBulletManager(bulletManager);
+    DestroyPlayer(&player);
+    DestroyBulletManager(&bulletManager);
 
     // De-Initialization
     //--------------------------------------------------------------------------------------

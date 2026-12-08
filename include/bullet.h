@@ -1,11 +1,11 @@
 #ifndef BULLET_H
 #define BULLET_H
 
-typedef struct Entity Entity;
+#include "entity.h"
 
-typedef struct Bullet
+typedef struct
 {
-    Entity* entity;
+    Entity* Entity;
     bool IsShot;
 
 } Bullet;
@@ -13,7 +13,6 @@ typedef struct Bullet
 Bullet* InitBullet(float speed, Vector2 direction, Vector2 dimensions);
 void UpdateBullet(Bullet* b);
 void ShootBullet(Bullet* b, Vector2 position);
-void DrawBullet(Bullet* b);
 void DestroyBullet(Bullet* b);
 
 #endif // BULLET_H
