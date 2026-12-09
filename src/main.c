@@ -32,7 +32,7 @@ int main(void)
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
 
-    GenerateWorld(&worldGen, 32, 64);
+    GenerateWorld(&worldGen, 32, 64, 100);
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
@@ -51,6 +51,7 @@ int main(void)
         }
 
         // Update
+        UpdateWorld(&worldGen);
         UpdatePlayer(&player);
         BulletManagerUpdate(&bulletManager);
 
@@ -61,7 +62,6 @@ int main(void)
             ClearBackground(RAYWHITE);
 
             DrawWorld(&worldGen);
-            DrawEntityHitbox(player.entity);
             DrawPlayer(&player);
             BulletManagerDraw(&bulletManager);
 

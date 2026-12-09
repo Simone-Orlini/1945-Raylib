@@ -1,12 +1,14 @@
 #include <stdlib.h>
+#include <string.h>
 #include <stdio.h>
 #include "raylib.h"
 #include "worldGenerator.h"
 #include "utilities.h"
 
-void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize)
+void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize, float scrollSpeed)
 {
-    int vCells = Ceil((float)GetScreenHeight() / oceanCellSize);
+    // Multiply by 2 for scroll buffer
+    int vCells = Ceil((float)GetScreenHeight() / oceanCellSize) * 2;
     int hCells = Ceil((float)GetScreenWidth() / oceanCellSize);
 
     printf("Vertical cells: %d\nHorizontal cells: %d\n", vCells, hCells);
@@ -15,9 +17,12 @@ void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize)
     wg->yCells = vCells;
     wg->islandCellSize = islandCellSize;
     wg->oceanCellSize = oceanCellSize;
+    wg->scrollSpeed = scrollSpeed;
+    wg->__scroll = 0;
     int totalCells = vCells * hCells;
 
     wg->ocean = malloc(sizeof(int) * totalCells);
+    printf("Total cells: %d\n", totalCells);
 
     for(int i = 0; i < totalCells; ++i)
     {
@@ -27,13 +32,41 @@ void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize)
     wg->totalCells = totalCells;
 }
 
+void UpdateWorld(WorldGenerator* wg)
+{
+    wg->__scroll += wg->scrollSpeed * GetFrameTime();
+    float windowHeight = GetScreenHeight();
+
+    if(wg->__scroll > windowHeight)
+    {
+        // Restore the scroll
+        wg->__scroll -= windowHeight;
+
+        float halfLength = wg->totalCells * 0.5f;
+
+        // First half of the array
+        int* firstHalf = malloc(halfLength);
+        memcpy(firstHalf, wg->ocean, halfLength);
+
+        // Second half of the array
+        int* secondHalf = malloc(halfLength);
+        int startIndex = halfLength;
+        memcpy(secondHalf, &wg->ocean[startIndex], halfLength);
+        
+        // Copy to the main array
+        memcpy(wg->ocean, firstHalf, halfLength);
+        memcpy(wg->ocean + (int)halfLength, secondHalf, halfLength);
+    }
+    // printf("Current world scroll: %f\n", wg->__scroll);
+}
+
 void DrawWorld(WorldGenerator* wg)
 {
-    for(int y = 0; y < wg->yCells; ++y)
+    for(int y = wg->yCells; y >= 0; --y)
     {
-        for(int x = 0; x < wg->xCells; ++x)
+        for(int x = wg->xCells; x >= 0; --x)
         {
-            Vector2 drawPos = (Vector2){x * wg->oceanCellSize, y * wg->oceanCellSize};
+            Vector2 drawPos = (Vector2){x * wg->oceanCellSize, y * wg->oceanCellSize + wg->__scroll};
             Vector2 rectPos = GetCellCoords(wg->ocean[y * wg->xCells + x]);
             Rectangle drawRect = (Rectangle){rectPos.x, rectPos.y, wg->oceanCellSize, wg->oceanCellSize};
             DrawTextureRec(*GetAtlas(), drawRect, drawPos, WHITE);

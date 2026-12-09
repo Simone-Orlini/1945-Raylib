@@ -9,12 +9,15 @@ typedef struct WorldGenerator
     int yCells;
     int oceanCellSize;
     int islandCellSize;
+    float scrollSpeed;
+    float __scroll;
     int* ocean;
     size_t totalCells;
     List* islands;
 } WorldGenerator;
 
-void GenerateWorld(WorldGenerator* worldGenerator, int oceanCellSize, int islandCellSize);
+void GenerateWorld(WorldGenerator* worldGenerator, int oceanCellSize, int islandCellSize, float scrollSpeed);
+void UpdateWorld(WorldGenerator* worldGenerator);
 void DrawWorld(WorldGenerator* worldGenerator);
 Vector2 GetCellCoords(int cellIndex);
 void DestroyWorldGenerator(WorldGenerator* worldGenerator);
