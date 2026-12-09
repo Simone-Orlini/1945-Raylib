@@ -10,6 +10,11 @@ typedef struct Collision
     Entity* left;
 } Collision;
 
+typedef struct UtilityData
+{
+    Texture2D atlas;
+} UtilityData;
+
 /// @brief Clamps the int value between the max and min values
 /// @param value Value to clamp
 /// @param max Maximum value
@@ -30,5 +35,14 @@ float ClampFloat(float value, float max, float min);
 /// @param min Minimum value
 /// @return New value clamped between max and min
 double ClampDouble(double value, double max, double min);
+
+/// @brief 
+/// @param value 
+/// @return 
+int Ceil(float value);
+
+void InitAtlas(const char* atlasPath);
+Texture2D* GetAtlas();
+void FreeAtlas();
 
 #endif // UTILS_H

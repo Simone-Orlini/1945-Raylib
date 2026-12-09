@@ -31,9 +31,9 @@ Entity* CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Col
     return newEntity;
 }
 
-void AssignTexture(Entity* e, char* texturePath)
+void AssignTextureCoords(Entity* e, Vector2 coords)
 {
-    e->texture = LoadTexture(texturePath);
+    e->textureCoords = coords;
     e->__hasTexture = true;
 }
 
@@ -66,7 +66,7 @@ bool ChangeEntityPivot(Entity* e, Vector2 newPivot)
     if(newPivot.y < 0 || newPivot.y > 1) return false;
 
     e->pivot = newPivot;
-    e->position = (Vector2){e->position.x * e->dimensions.x * newPivot.x, e->position.y * e->dimensions.y};
+    e->position = (Vector2){e->position.x + e->dimensions.x * newPivot.x, e->position.y + e->dimensions.y * newPivot.y};
 
     return true;
 }
@@ -98,12 +98,14 @@ void DrawEntity(Entity* e)
 {
     if(!e->__hasTexture)
     {
-        DrawRectangle(e->position.x - (e->dimensions.x * e->pivot.x), e->position.y - (e->dimensions.y * e->pivot.y), e->dimensions.x, e->dimensions.y, e->color);
+        Vector2 drawPosition = calculateDrawPosition(e);
+        DrawRectangle(drawPosition.x, drawPosition.y, e->dimensions.x, e->dimensions.y, e->color);
         return;
     }
 
-    Rectangle textureRec = (Rectangle){6.f, 411.f, e->dimensions.x, e->dimensions.y};
-    DrawTextureRec(e->texture, textureRec, calculateDrawPosition(e), WHITE);
+    Rectangle atlasRect = (Rectangle){e->textureCoords.x, e->textureCoords.y, e->dimensions.x, e->dimensions.y};
+    Texture2D drawText = *GetAtlas();
+    DrawTextureRec(drawText, atlasRect, calculateDrawPosition(e), WHITE);
 }
 
 void DrawEntityHitbox(Entity* e)
@@ -119,11 +121,5 @@ void DrawEntityHitbox(Entity* e)
 void DestroyEntity(Entity* e)
 {
     printf("Unloaded entity %d from memory\n", e->id);
-    
-    if(e->__hasTexture)
-    {
-        UnloadTexture(e->texture);
-    }
-    
     free(e);
 }

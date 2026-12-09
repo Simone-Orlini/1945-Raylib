@@ -15,14 +15,14 @@ typedef struct Entity
     Vector2 direction;
     Vector2 dimensions;
     Vector2 pivot;
+    Vector2 textureCoords;
     Color color;
     Rectangle collider;
-    Texture2D texture;
     bool __hasTexture;
 } Entity;
 
 Entity* CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Color color);
-void AssignTexture(Entity* e, char* texturePath);
+void AssignTextureCoords(Entity* e, Vector2 coords);
 bool CheckEntityCollision(Entity* e, Entity* other, Collision* col);
 void UpdateEntity(Entity* e);
 void DrawEntity(Entity* e);

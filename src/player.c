@@ -3,7 +3,7 @@
 #include "raylib.h"
 #include "raymath.h"
 #include "inputHandler.h"
-// #include "bullet.h"
+#include "bullet.h"
 #include "bulletManager.h"
 #include "entity.h"
 #include "player.h"

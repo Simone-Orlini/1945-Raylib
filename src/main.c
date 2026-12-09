@@ -1,14 +1,19 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include "raylib.h"
 #include "entity.h"
 #include "bullet.h"
 #include "player.h"
+#include "utilities.h"
 #include "bulletManager.h"
+#include "worldGenerator.h"
 
 int main(void)
 {
     // Initialization
     //--------------------------------------------------------------------------------------
+    srand(time(NULL));
     const int screenWidth = 800;
     const int screenHeight = 450;
 
@@ -16,13 +21,18 @@ int main(void)
     InitBulletManager(&bulletManager, 10);
     Player player;
     InitPlayer(&player, 100, (Vector2){screenWidth * 0.5f, screenHeight * 0.5f}, (Vector2){61, 44}, 0.3f);
+    AssignTextureCoords(player.entity, (Vector2){6.f, 411.f});
+
+    WorldGenerator worldGen;
 
     InitWindow(screenWidth, screenHeight, "Window c:");
+
+    InitAtlas("assets/1945_atlas.png");
 
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
 
-    AssignTexture(player.entity, "./assets/1945_atlas.png");
+    GenerateWorld(&worldGen, 32, 64);
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
@@ -50,6 +60,7 @@ int main(void)
 
             ClearBackground(RAYWHITE);
 
+            DrawWorld(&worldGen);
             DrawEntityHitbox(player.entity);
             DrawPlayer(&player);
             BulletManagerDraw(&bulletManager);
@@ -60,6 +71,8 @@ int main(void)
 
     DestroyPlayer(&player);
     DestroyBulletManager(&bulletManager);
+    DestroyWorldGenerator(&worldGen);
+    FreeAtlas();
 
     // De-Initialization
     //--------------------------------------------------------------------------------------
