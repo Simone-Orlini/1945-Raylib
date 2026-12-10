@@ -13,8 +13,9 @@ typedef struct Enemy
 } Enemy;
 
 void InitEnemy(Enemy* e, int moveSpeed, int fireRate, Vector2 dimensions);
-void UpdateEnemy(Enemy* e);
 void EnemyShoot(Enemy* e, Bullet* b);
+void EnemyRandomizePosition(Enemy* e);
+void UpdateEnemy(Enemy* e);
 void DrawEnemy(Enemy* e);
 void DestroyEnemy(Enemy* e);
 

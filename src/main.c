@@ -25,7 +25,7 @@ int main(void)
     InitBulletManager(&playerBulletManager, 10);
     puts("Initialized bullet manager");
     Player player;
-    InitPlayer(&player, 100, (Vector2){screenWidth * 0.5f, screenHeight * 0.8f}, (Vector2){61, 44}, 0.3f);
+    InitPlayer(&player, 300, (Vector2){screenWidth * 0.5f, screenHeight * 0.8f}, (Vector2){61, 44}, 0.3f);
     puts("Initialized player");
     AssignTextureCoords(player.entity, (Vector2){6.f, 411.f});
     

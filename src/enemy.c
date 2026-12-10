@@ -4,11 +4,13 @@
 #include "bullet.h"
 #include "entity.h"
 #include "enemy.h"
+#include "utilities.h"
 
 void InitEnemy(Enemy* e, int moveSpeed, int fireRate, Vector2 dimensions)
 {
-    Vector2 startPosition = (Vector2){-dimensions.y, rand() % GetScreenWidth()};
+    Vector2 startPosition = (Vector2){0, 0};
     e->entity = CreateEntity(moveSpeed, startPosition, dimensions, BLACK);
+    EnemyRandomizePosition(e);
     e->fireRate = fireRate;
     AssignTextureCoords(e->entity, (Vector2){4, 4});
     e->entity->direction = (Vector2){0, 1};
@@ -38,6 +40,13 @@ void EnemyShoot(Enemy* e, Bullet* b)
         ShootBullet(b, shootPosition);
         e->__timeToShoot = e->fireRate;        
     }
+}
+
+void EnemyRandomizePosition(Enemy* e)
+{
+    int randX = ClampInt(rand() % GetScreenWidth(), GetScreenWidth() - e->entity->halfWidth, e->entity->halfWidth);
+    int y = -e->entity->dimensions.y;
+    e->entity->position = (Vector2){randX, y};
 }
 
 void DrawEnemy(Enemy* e)
