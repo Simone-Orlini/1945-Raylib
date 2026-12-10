@@ -20,7 +20,7 @@ void NewList(List* newList, size_t itemSize)
 /// @return The item stored at that index
 void* GetListItem(List* list, unsigned int index)
 {
-    if(index > list->length) return NULL;
+    if(index < 0 || index > list->length) return NULL;
     return (uint8_t*)list->items + index * list->itemSize;
 }
 
@@ -46,7 +46,7 @@ void AddListItem(List* list, void* item)
 /// @return 
 void SetListItem(List* list, unsigned int index, void* item)
 {
-    if(index > list->length - 1) return;
+    if(index < 0 || index > list->length - 1) return;
     uint8_t* destination = (uint8_t*)list->items + (index * list->itemSize);
     memcpy(destination, item, list->itemSize);
 }
@@ -56,7 +56,7 @@ void SetListItem(List* list, unsigned int index, void* item)
 /// @param index Index at which to remove the item
 void RemoveListItem(List* list, unsigned int index)
 {
-    if(index > list->length - 1 || index < 0) return;
+    if(index < 0 || index > list->length - 1) return;
 
     // Shifts every item to the left, and replaces the one to remove.
     for(int i = index; i < list->length - 1; ++i)

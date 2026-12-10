@@ -10,6 +10,8 @@ void InitPlayer(Player* p, float moveSpeed, Vector2 startPosition, Vector2 dimen
     p->entity = CreateEntity(moveSpeed, startPosition, dimensions, BLACK);
     p->fireRate = fireRate;
     p->shootSound = LoadSound("assets/audio/Laser_Shoot27.wav");
+    p->__timeToShoot = 0;
+    p->IsShooting = false;
     SetSoundVolume(p->shootSound, 0.1f);
 }
 

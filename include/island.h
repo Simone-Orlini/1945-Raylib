@@ -17,4 +17,4 @@ void InitIsland(Island* island, int islandSize, float scrollSpeed);
 void UpdateIsland(Island* island);
 void DrawIsland(Island* island);
 
-#endif ISLAND_H
+#endif // ISLAND_H

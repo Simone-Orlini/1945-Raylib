@@ -8,6 +8,7 @@
 #include "utilities.h"
 #include "bulletManager.h"
 #include "worldGenerator.h"
+#include "enemyManager.h"
 
 int main(void)
 {
@@ -17,17 +18,22 @@ int main(void)
     const int screenWidth = 800;
     const int screenHeight = 450;
 
+    InitWindow(screenWidth, screenHeight, "Window c:");
     InitAudioDevice();
 
-    BulletManager bulletManager;
-    InitBulletManager(&bulletManager, 10);
+    BulletManager playerBulletManager;
+    InitBulletManager(&playerBulletManager, 10);
+    puts("Initialized bullet manager");
     Player player;
-    InitPlayer(&player, 100, (Vector2){screenWidth * 0.5f, screenHeight * 0.5f}, (Vector2){61, 44}, 0.3f);
+    InitPlayer(&player, 100, (Vector2){screenWidth * 0.5f, screenHeight * 0.8f}, (Vector2){61, 44}, 0.3f);
+    puts("Initialized player");
     AssignTextureCoords(player.entity, (Vector2){6.f, 411.f});
+    
+    EnemyManager enemyManager;
+    InitEnemyManager(&enemyManager, 10);
+    puts("Initialized enemy manager");
 
     WorldGenerator worldGen;
-
-    InitWindow(screenWidth, screenHeight, "Window c:");
 
     InitAtlas("assets/imgs/1945_atlas.png");
 
@@ -35,6 +41,8 @@ int main(void)
     //--------------------------------------------------------------------------------------
 
     GenerateWorld(&worldGen, 32, 64, 200);
+
+    puts("Generated world");
 
     // Audio
     Music soundtrack = LoadMusicStream("assets/audio/background.mp3");
@@ -51,7 +59,7 @@ int main(void)
 
         if(player.IsShooting)
         {
-            Bullet* b = BulletManagerActivateBullet(&bulletManager);
+            Bullet* b = BulletManagerActivateBullet(&playerBulletManager);
             if(b != NULL)
             {
                 // printf("Player shoot!\n");
@@ -62,7 +70,8 @@ int main(void)
         // Update
         UpdateWorld(&worldGen);
         UpdatePlayer(&player);
-        BulletManagerUpdate(&bulletManager);
+        EnemyManagerUpdate(&enemyManager);
+        BulletManagerUpdate(&playerBulletManager);
         UpdateMusicStream(soundtrack);
 
         // Draw
@@ -73,15 +82,20 @@ int main(void)
 
             DrawWorld(&worldGen);
             DrawPlayer(&player);
-            BulletManagerDraw(&bulletManager);
+            BulletManagerDraw(&playerBulletManager);
+            EnemyManagerDraw(&enemyManager);
 
         EndDrawing();
         //----------------------------------------------------------------------------------
     }
 
+    puts("Destroy player");
     DestroyPlayer(&player);
-    DestroyBulletManager(&bulletManager);
+    puts("Destroy bullet manager");
+    DestroyBulletManager(&playerBulletManager);
+    puts("Destroy world gen");
     DestroyWorldGenerator(&worldGen);
+    puts("Destroy atlas");
     FreeAtlas();
     UnloadMusicStream(soundtrack);
 

@@ -3,19 +3,21 @@
 
 #include "bullet.h"
 #include "list.h"
+#include "pooler.h"
 
 typedef struct 
 {
-    Bullet** Bullets;
+    //Bullet** Bullets;
+    Pooler Pool;
     List ActiveBullets;
-    int AvailableBulletCount;
-    int TotalBullets;
+    //int AvailableBulletCount;
+    //int TotalBullets;
 } BulletManager;
 
 
 void InitBulletManager(BulletManager* bulletManager, int bulletCount);
-Bullet* PopBullet(BulletManager* bulletManager);
-bool PushBullet(BulletManager* bulletManager, Bullet* b);
+// Bullet* PopBullet(BulletManager* bulletManager);
+// bool PushBullet(BulletManager* bulletManager, Bullet* b);
 Bullet* BulletManagerActivateBullet(BulletManager* bulletManager);
 void BulletManagerDeactivateBullet(BulletManager* bulletManager, int index);
 void BulletManagerUpdate(BulletManager* bulletManager);
