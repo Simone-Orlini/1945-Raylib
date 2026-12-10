@@ -1,0 +1,19 @@
+#ifndef ISLAND_H
+#define ISLAND_H
+
+#include "raylib.h"
+
+typedef struct Island
+{
+    Vector2 position;
+    int dimensions;
+    float __scroll;
+    unsigned short islandType;
+    
+} Island;
+
+void InitIsland(Island* island, int islandSize);
+void UpdateIsland(Island* island);
+void DrawIsland(Island* island);
+
+#endif ISLAND_H

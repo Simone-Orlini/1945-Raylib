@@ -1,9 +1,10 @@
 #include <stdlib.h>
-#include <string.h>
 #include <stdio.h>
+#include <stdbool.h>
 #include "raylib.h"
 #include "worldGenerator.h"
 #include "utilities.h"
+#include "island.h"
 
 void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize, float scrollSpeed)
 {
@@ -22,7 +23,7 @@ void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize, fl
     wg->__topRowPosition = 0;
     int totalCells = vCells * hCells;
 
-    wg->ocean = malloc(sizeof(int) * totalCells);
+    wg->ocean = malloc(sizeof(unsigned short) * totalCells);
     printf("Total cells: %d\n", totalCells);
 
     for(int i = 0; i < totalCells; ++i)
@@ -31,11 +32,22 @@ void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize, fl
     }
 
     wg->totalCells = totalCells;
+
+    NewList(&wg->islands, sizeof(Island));
 }
 
 void UpdateWorld(WorldGenerator* wg)
 {
     wg->__scroll += wg->scrollSpeed * GetFrameTime();
+
+    bool generateIsland = (rand() % 100) < 1;
+
+    if(generateIsland)
+    {
+        Island island;
+        InitIsland(&island, wg->islandCellSize);
+        AddListItem(&wg->islands, &island);
+    }
 
     while(wg->__scroll >= wg->oceanCellSize)
     {
@@ -43,12 +55,18 @@ void UpdateWorld(WorldGenerator* wg)
         // From bottom rises to the start of the array
         wg->__topRowPosition = (wg->__topRowPosition - 1 + wg->yCells) % wg->yCells;
     }
+
+    for(int i = 0; i < wg->islands.length; ++i)
+    {
+        UpdateIsland(GetListItem(&wg->islands, i));
+    }
 }
 
 void DrawWorld(WorldGenerator* wg)
 {
     Texture2D atlas = *GetAtlas();
     
+    // Draw the ocean
     for(int y = -1; y < wg->yCells; ++y)
     {   
         // Gets the current top row. y + 1 because the loop starts at -1
@@ -67,6 +85,11 @@ void DrawWorld(WorldGenerator* wg)
             Vector2 drawPos = (Vector2){(float)x * wg->oceanCellSize, yPos};
             DrawTextureRec(atlas, drawRect, drawPos, WHITE);
         }
+    }
+
+    for(int i = 0; i < wg->islands.length; ++i)
+    {
+        DrawIsland(GetListItem(&wg->islands, i));
     }
 }
 

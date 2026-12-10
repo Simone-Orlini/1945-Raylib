@@ -12,9 +12,9 @@ typedef struct WorldGenerator
     int __topRowPosition;
     float scrollSpeed;
     float __scroll;
-    int* ocean;
+    unsigned short* ocean;
     size_t totalCells;
-    List* islands;
+    List islands;
 } WorldGenerator;
 
 void GenerateWorld(WorldGenerator* worldGenerator, int oceanCellSize, int islandCellSize, float scrollSpeed);
