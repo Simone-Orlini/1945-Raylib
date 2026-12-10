@@ -9,6 +9,7 @@ typedef struct WorldGenerator
     int yCells;
     int oceanCellSize;
     int islandCellSize;
+    int __topRowPosition;
     float scrollSpeed;
     float __scroll;
     int* ocean;

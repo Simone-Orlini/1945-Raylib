@@ -39,7 +39,9 @@ double ClampDouble(double value, double max, double min);
 /// @brief 
 /// @param value 
 /// @return 
-int Ceil(float value);
+float Ceil(float value);
+
+float Floor(float value);
 
 void InitAtlas(const char* atlasPath);
 Texture2D* GetAtlas();

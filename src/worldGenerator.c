@@ -8,9 +8,9 @@
 void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize, float scrollSpeed)
 {
     // Multiply by 2 for scroll buffer
-    int vCells = Ceil((float)GetScreenHeight() / oceanCellSize) * 2;
-    int hCells = Ceil((float)GetScreenWidth() / oceanCellSize);
-
+    int hCells = (int)Ceil((float)GetScreenWidth() / oceanCellSize);
+    int vCells = (int)Ceil((float)GetScreenHeight() / oceanCellSize) + 1;
+    
     printf("Vertical cells: %d\nHorizontal cells: %d\n", vCells, hCells);
 
     wg->xCells = hCells;
@@ -35,47 +35,42 @@ void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize, fl
 void UpdateWorld(WorldGenerator* wg)
 {
     wg->__scroll += wg->scrollSpeed * GetFrameTime();
-    float windowHeight = GetScreenHeight();
 
-    if(wg->__scroll > windowHeight)
+    while(wg->__scroll >= wg->oceanCellSize)
     {
-        // Restore the scroll
-        wg->__scroll -= windowHeight;
-
-        float halfLength = wg->totalCells * 0.5f;
-
-        // First half of the array
-        int* firstHalf = malloc(halfLength);
-        memcpy(firstHalf, wg->ocean, halfLength);
-
-        // Second half of the array
-        int* secondHalf = malloc(halfLength);
-        int startIndex = halfLength;
-        memcpy(secondHalf, &wg->ocean[startIndex], halfLength);
-        
-        // Copy to the main array
-        memcpy(wg->ocean, firstHalf, halfLength);
-        memcpy(wg->ocean + (int)halfLength, secondHalf, halfLength);
+        wg->__scroll -= wg->oceanCellSize;
+        // From bottom rises to the start of the array
+        wg->__topRowPosition = (wg->__topRowPosition - 1 + wg->yCells) % wg->yCells;
     }
-    // printf("Current world scroll: %f\n", wg->__scroll);
 }
 
 void DrawWorld(WorldGenerator* wg)
 {
-    for(int y = wg->yCells; y >= 0; --y)
-    {
-        for(int x = wg->xCells; x >= 0; --x)
+    Texture2D atlas = *GetAtlas();
+    
+    for(int y = -1; y < wg->yCells; ++y)
+    {   
+        // Gets the current top row. y + 1 because the loop starts at -1
+        int currentRow = (wg->__topRowPosition + (y + 1)) % wg->yCells;
+        int rowPosition = currentRow * wg->xCells;
+        float yPos = y * wg->oceanCellSize + wg->__scroll;
+        
+        for(int x = 0; x < wg->xCells; ++x)
         {
-            Vector2 drawPos = (Vector2){x * wg->oceanCellSize, y * wg->oceanCellSize + wg->__scroll};
-            Vector2 rectPos = GetCellCoords(wg->ocean[y * wg->xCells + x]);
-            Rectangle drawRect = (Rectangle){rectPos.x, rectPos.y, wg->oceanCellSize, wg->oceanCellSize};
-            DrawTextureRec(*GetAtlas(), drawRect, drawPos, WHITE);
+            // Calculate array position
+            Vector2 rectPos = GetCellCoords(wg->ocean[rowPosition + x]);
+            // Calculate texture position
+            Rectangle drawRect = (Rectangle){rectPos.x, rectPos.y, (float)wg->oceanCellSize, (float)wg->oceanCellSize};
+
+            // Calculate draw position
+            Vector2 drawPos = (Vector2){(float)x * wg->oceanCellSize, yPos};
+            DrawTextureRec(atlas, drawRect, drawPos, WHITE);
         }
     }
 }
 
 /// @brief Gets the cell index and returns the coords on the atlas
-/// @param cellIndex 
+/// @param cellIndex Index that indicates the type of cell
 /// @return Coordinates of the cell inside the atlas
 Vector2 GetCellCoords(int cellIndex)
 {

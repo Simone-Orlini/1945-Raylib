@@ -61,7 +61,7 @@ double ClampDouble(double value, double max, double min)
     }
 }
 
-int Ceil(float value)
+float Ceil(float value)
 {
     int cmpVal = (int)value;
 
@@ -71,6 +71,12 @@ int Ceil(float value)
     }
 
     return cmpVal;
+}
+
+float Floor(float value)
+{
+    int intVal = (int)value;
+    return (float)intVal;
 }
 
 Texture2D* GetAtlas()
