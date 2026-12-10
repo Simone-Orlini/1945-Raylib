@@ -10,6 +10,7 @@ typedef struct
     float fireRate;
     float __timeToShoot;
     bool IsShooting;
+    Sound shootSound;
 } Player;
 
 /// @brief Creates a new Player

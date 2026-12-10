@@ -18,17 +18,18 @@ Vector2 GetTextureCoords(unsigned short islandType)
     }
 }
 
-void InitIsland(Island* island, int islandSize)
+void InitIsland(Island* island, int islandSize, float scrollSpeed)
 {
     island->islandType = rand() % 3;
     island->position = (Vector2){0, 0};
     island->__scroll = 0;
     island->dimensions = islandSize;
+    island->scrollSpeed = scrollSpeed;
 }
 
 void UpdateIsland(Island* island)
 {
-    island->__scroll += GetFrameTime();
+    island->__scroll += island->scrollSpeed * GetFrameTime();
 }
 
 void DrawIsland(Island* island)
@@ -36,5 +37,6 @@ void DrawIsland(Island* island)
     Texture2D atlas = *GetAtlas();
     Vector2 textureCoords = GetTextureCoords(island->islandType);
     Rectangle drawRect = (Rectangle){textureCoords.x, textureCoords.y, island->dimensions, island->dimensions};
-    DrawTextureRec(atlas, drawRect, island->position, WHITE);
+    Vector2 drawPos = (Vector2){island->position.x, island->position.y + island->__scroll};
+    DrawTextureRec(atlas, drawRect, drawPos, WHITE);
 }

@@ -11,8 +11,6 @@ void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize, fl
     // Multiply by 2 for scroll buffer
     int hCells = (int)Ceil((float)GetScreenWidth() / oceanCellSize);
     int vCells = (int)Ceil((float)GetScreenHeight() / oceanCellSize) + 1;
-    
-    printf("Vertical cells: %d\nHorizontal cells: %d\n", vCells, hCells);
 
     wg->xCells = hCells;
     wg->yCells = vCells;
@@ -24,7 +22,6 @@ void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize, fl
     int totalCells = vCells * hCells;
 
     wg->ocean = malloc(sizeof(unsigned short) * totalCells);
-    printf("Total cells: %d\n", totalCells);
 
     for(int i = 0; i < totalCells; ++i)
     {
@@ -40,12 +37,14 @@ void UpdateWorld(WorldGenerator* wg)
 {
     wg->__scroll += wg->scrollSpeed * GetFrameTime();
 
-    bool generateIsland = (rand() % 100) < 1;
+    // 1% chance of island spawning (did 1000 so that if I want to do a lower then 1% value I can)
+    bool generateIsland = (rand() % 1000) < 10;
 
     if(generateIsland)
     {
         Island island;
-        InitIsland(&island, wg->islandCellSize);
+        InitIsland(&island, wg->islandCellSize, wg->scrollSpeed);
+        island.position = (Vector2){rand() % (wg->xCells * wg->oceanCellSize), -island.dimensions};
         AddListItem(&wg->islands, &island);
     }
 
@@ -112,5 +111,6 @@ Vector2 GetCellCoords(int cellIndex)
 void DestroyWorldGenerator(WorldGenerator* wg)
 {
     free(wg->ocean);
+    DestroyList(&wg->islands);
     wg->ocean = NULL;
 }

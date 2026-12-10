@@ -14,7 +14,7 @@ void InitBulletManager(BulletManager* bm, int bulletCount)
 
     for(int i = 0; i < bulletCount; ++i)
     {
-        bm->Bullets[i] = InitBullet(200, (Vector2){0, -1}, (Vector2){10, 10});
+        bm->Bullets[i] = InitBullet(200, (Vector2){0, -1}, (Vector2){11, 22});
     }
 
     NewList(&bm->ActiveBullets, sizeof(Bullet*));
@@ -87,6 +87,7 @@ void BulletManagerDraw(BulletManager* bm)
         Bullet* b = *(Bullet**)GetListItem(&bm->ActiveBullets, i);
         Entity* bulletEntity = b->Entity;
         DrawEntity(bulletEntity);
+        // DrawEntityHitbox(bulletEntity);
     }
 }
 

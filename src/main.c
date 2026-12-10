@@ -17,6 +17,8 @@ int main(void)
     const int screenWidth = 800;
     const int screenHeight = 450;
 
+    InitAudioDevice();
+
     BulletManager bulletManager;
     InitBulletManager(&bulletManager, 10);
     Player player;
@@ -27,12 +29,18 @@ int main(void)
 
     InitWindow(screenWidth, screenHeight, "Window c:");
 
-    InitAtlas("assets/1945_atlas.png");
+    InitAtlas("assets/imgs/1945_atlas.png");
 
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
 
     GenerateWorld(&worldGen, 32, 64, 200);
+
+    // Audio
+    Music soundtrack = LoadMusicStream("assets/audio/background.mp3");
+    soundtrack.looping = true;
+    SetMusicVolume(soundtrack, 0.2f);
+    PlayMusicStream(soundtrack);
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
@@ -46,7 +54,7 @@ int main(void)
             Bullet* b = BulletManagerActivateBullet(&bulletManager);
             if(b != NULL)
             {
-                printf("Player shoot!\n");
+                // printf("Player shoot!\n");
                 PlayerShoot(&player, b);
             }
         }
@@ -55,6 +63,7 @@ int main(void)
         UpdateWorld(&worldGen);
         UpdatePlayer(&player);
         BulletManagerUpdate(&bulletManager);
+        UpdateMusicStream(soundtrack);
 
         // Draw
         //----------------------------------------------------------------------------------
@@ -74,6 +83,7 @@ int main(void)
     DestroyBulletManager(&bulletManager);
     DestroyWorldGenerator(&worldGen);
     FreeAtlas();
+    UnloadMusicStream(soundtrack);
 
     // De-Initialization
     //--------------------------------------------------------------------------------------

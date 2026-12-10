@@ -1,10 +1,7 @@
-#include <stdlib.h>
-#include <stdio.h>
 #include "raylib.h"
 #include "raymath.h"
 #include "inputHandler.h"
 #include "bullet.h"
-#include "bulletManager.h"
 #include "entity.h"
 #include "player.h"
 
@@ -12,6 +9,8 @@ void InitPlayer(Player* p, float moveSpeed, Vector2 startPosition, Vector2 dimen
 {
     p->entity = CreateEntity(moveSpeed, startPosition, dimensions, BLACK);
     p->fireRate = fireRate;
+    p->shootSound = LoadSound("assets/audio/Laser_Shoot27.wav");
+    SetSoundVolume(p->shootSound, 0.1f);
 }
 
 void HandlePlayerInput(Player* p)
@@ -47,9 +46,11 @@ void PlayerShoot(Player* p, Bullet* b)
     if(p->__timeToShoot <= 0)
     {
         Vector2 shootPosition = (Vector2){p->entity->position.x, p->entity->position.y - (p->entity->dimensions.y * p->entity->pivot.y)};
-        printf("Shoot position: {%f, %f}\n", shootPosition.x, shootPosition.y);
+        // printf("Shoot position: {%f, %f}\n", shootPosition.x, shootPosition.y);
         ShootBullet(b, shootPosition);
         p->__timeToShoot = p->fireRate;
+        
+        PlaySound(p->shootSound);
     }
 }
 
@@ -60,5 +61,6 @@ void DrawPlayer(Player* p)
 
 void DestroyPlayer(Player* p)
 {
+    UnloadSound(p->shootSound);
     DestroyEntity(p->entity);
 }

@@ -10,6 +10,8 @@ Bullet* InitBullet(float speed, Vector2 direction, Vector2 dimensions)
     b->Entity = CreateEntity(speed, (Vector2){0, 0}, dimensions, RED);
     b->Entity->direction = direction;
     b->IsShot = false;
+    b->Entity->__hasTexture = true;
+    b->Entity->textureCoords = (Vector2){47, 176};
     return b;
 }
 

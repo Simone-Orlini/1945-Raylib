@@ -7,12 +7,13 @@ typedef struct Island
 {
     Vector2 position;
     int dimensions;
-    float __scroll;
     unsigned short islandType;
+    float scrollSpeed;
+    float __scroll;
     
 } Island;
 
-void InitIsland(Island* island, int islandSize);
+void InitIsland(Island* island, int islandSize, float scrollSpeed);
 void UpdateIsland(Island* island);
 void DrawIsland(Island* island);
 
