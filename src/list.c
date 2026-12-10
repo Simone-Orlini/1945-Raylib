@@ -70,9 +70,9 @@ void RemoveListItem(List* list, unsigned int index)
 void DestroyList(List* list)
 {
     free(list->items);
+    printf("Freed %zu elements from memory\n", list->capacity);
     list->capacity = 0;
     list->length = 0;
     list->itemSize = 0;
     list->items = NULL;
-    printf("Freed %zu elements from memory\n", list->capacity);
 }

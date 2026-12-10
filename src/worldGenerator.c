@@ -19,6 +19,7 @@ void GenerateWorld(WorldGenerator* wg, int oceanCellSize, int islandCellSize, fl
     wg->oceanCellSize = oceanCellSize;
     wg->scrollSpeed = scrollSpeed;
     wg->__scroll = 0;
+    wg->__topRowPosition = 0;
     int totalCells = vCells * hCells;
 
     wg->ocean = malloc(sizeof(int) * totalCells);
@@ -88,5 +89,5 @@ Vector2 GetCellCoords(int cellIndex)
 void DestroyWorldGenerator(WorldGenerator* wg)
 {
     free(wg->ocean);
-    free(wg);
+    wg->ocean = NULL;
 }

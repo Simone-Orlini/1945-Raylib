@@ -32,11 +32,12 @@ int main(void)
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
 
-    GenerateWorld(&worldGen, 32, 64, 100);
+    GenerateWorld(&worldGen, 32, 64, 200);
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
-    {       
+    {
+        SetWindowTitle(TextFormat("Window c: - %d FPS", GetFPS()));
         // Input
         HandlePlayerInput(&player);
 

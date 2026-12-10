@@ -61,5 +61,4 @@ void DrawPlayer(Player* p)
 void DestroyPlayer(Player* p)
 {
     DestroyEntity(p->entity);
-    free(p);
 }

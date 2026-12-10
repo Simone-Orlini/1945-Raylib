@@ -92,11 +92,10 @@ void BulletManagerDraw(BulletManager* bm)
 
 void DestroyBulletManager(BulletManager* bm)
 {
-    for(int i = 0; i < bm->TotalBullets; ++i)
+    for(int i = 0; i < bm->TotalBullets - bm->ActiveBullets.length; ++i)
     {
         DestroyBullet(bm->Bullets[i]);
     }
 
     DestroyList(&bm->ActiveBullets);
-    free(bm);
 }
