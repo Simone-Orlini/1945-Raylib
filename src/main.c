@@ -22,15 +22,15 @@ int main(void)
     InitAudioDevice();
 
     BulletManager playerBulletManager;
-    InitBulletManager(&playerBulletManager, 10);
+    InitBulletManager(&playerBulletManager, 30, (Vector2){0, -1}, 200);
     puts("Initialized bullet manager");
     Player player;
-    InitPlayer(&player, 300, (Vector2){screenWidth * 0.5f, screenHeight * 0.8f}, (Vector2){61, 44}, 0.3f);
+    InitPlayer(&player, 300, (Vector2){screenWidth * 0.5f, screenHeight * 0.8f}, (Vector2){61, 44}, 0.2f);
     puts("Initialized player");
-    AssignTextureCoords(player.entity, (Vector2){6.f, 411.f});
+    AssignTextureCoords(&player.entity, (Vector2){6.f, 411.f});
     
     EnemyManager enemyManager;
-    InitEnemyManager(&enemyManager, 10);
+    InitEnemyManager(&enemyManager, 1);
     puts("Initialized enemy manager");
 
     WorldGenerator worldGen;
@@ -47,8 +47,8 @@ int main(void)
     // Audio
     Music soundtrack = LoadMusicStream("assets/audio/background.mp3");
     soundtrack.looping = true;
-    SetMusicVolume(soundtrack, 0.2f);
-    PlayMusicStream(soundtrack);
+    // SetMusicVolume(soundtrack, 0.2f);
+    // PlayMusicStream(soundtrack);
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
@@ -72,7 +72,10 @@ int main(void)
         UpdatePlayer(&player);
         EnemyManagerUpdate(&enemyManager);
         BulletManagerUpdate(&playerBulletManager);
-        UpdateMusicStream(soundtrack);
+        // UpdateMusicStream(soundtrack);
+
+        // Collisions
+        EnemyManagerCheckCollisions(&enemyManager, &playerBulletManager.ActiveBullets);
 
         // Draw
         //----------------------------------------------------------------------------------

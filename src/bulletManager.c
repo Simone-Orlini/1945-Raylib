@@ -6,36 +6,38 @@
 #include "list.h"
 #include "pooler.h"
 
-void InitBulletManager(BulletManager* bm, int bulletCount)
+void InitBulletManager(BulletManager* bm, int bulletCount, Vector2 bulletDirection, float bulletSpeed)
 {
-    InitPooler(&bm->Pool, bulletCount, sizeof(Bullet*));
+    InitPooler(&bm->Pool, bulletCount, sizeof(Bullet));
     
     for(int i = 0; i < bulletCount; ++i)
     {
-        Bullet* b = InitBullet(200, (Vector2){0, -1}, (Vector2){11, 22});
+        Bullet b = InitBullet(bulletSpeed, bulletDirection, (Vector2){11, 22});
         PushPoolElement(&bm->Pool, &b);
     }
 
-    NewList(&bm->ActiveBullets, sizeof(Bullet*));
+    NewList(&bm->ActiveBullets, sizeof(Bullet));
 }
 
 Bullet* BulletManagerActivateBullet(BulletManager* bm)
 {
-    Bullet* bullet = *(Bullet**)PopPoolElement(&bm->Pool);
+    Bullet* b = (Bullet*)PopPoolElement(&bm->Pool);
     
-    if(bullet == NULL) return NULL;
+    if(b == NULL) return NULL;
 
-    AddListItem(&bm->ActiveBullets, &bullet);
+    AddListItem(&bm->ActiveBullets, b);
     // printf("Added new bullet, new list length: %zu\n", bm->ActiveBullets.length);
-    return bullet;
+    return (Bullet*)GetListItem(&bm->ActiveBullets, bm->ActiveBullets.length - 1);
 }
 
 void BulletManagerDeactivateBullet(BulletManager* bm, int index)
 {
-    Bullet* b = *(Bullet**)GetListItem(&bm->ActiveBullets, index);
+    Bullet* b = (Bullet*)GetListItem(&bm->ActiveBullets, index);
     if(b == NULL) return;
-    PushPoolElement(&bm->Pool, &b);
+    b->IsShot = false;
+    PushPoolElement(&bm->Pool, b);
     RemoveListItem(&bm->ActiveBullets, index);
+    // printf("Removed bullet, new list length: %zu\n", bm->ActiveBullets.length);
 }
 
 void BulletManagerUpdate(BulletManager* bm)
@@ -43,7 +45,7 @@ void BulletManagerUpdate(BulletManager* bm)
     int bulletsToUpdate = bm->ActiveBullets.length;
     for(int i = 0; i < bulletsToUpdate; ++i)
     {
-        Bullet* b = *(Bullet**)GetListItem(&bm->ActiveBullets, i);
+        Bullet* b = (Bullet*)GetListItem(&bm->ActiveBullets, i);
 
         if(b == NULL) continue;
 
@@ -61,8 +63,8 @@ void BulletManagerDraw(BulletManager* bm)
 {
     for(int i = 0; i < bm->ActiveBullets.length; ++i)
     {
-        Bullet* b = *(Bullet**)GetListItem(&bm->ActiveBullets, i);
-        Entity* bulletEntity = b->Entity;
+        Bullet* b = (Bullet*)GetListItem(&bm->ActiveBullets, i);
+        Entity* bulletEntity = &(b->Entity);
         DrawEntity(bulletEntity);
     }
 }
@@ -73,18 +75,18 @@ void DestroyBulletManager(BulletManager* bm)
     printf("Available bullets: %d\n", bm->Pool.AvailableElements);
     printf("Active bullets: %zu\n", bm->ActiveBullets.length);
     
-    Bullet** poolSlot;
-    while((poolSlot = (Bullet**)PopPoolElement(&bm->Pool)) != NULL)
+    Bullet* bullet;
+    while((bullet = (Bullet*)PopPoolElement(&bm->Pool)) != NULL)
     {
-        if(*poolSlot != NULL)
+        if(bullet != NULL)
         {
-            DestroyBullet(*poolSlot);
+            DestroyBullet(bullet);
         }
     }
 
     for(int i = 0; i < bm->ActiveBullets.length; ++i)
     {
-        Bullet* b = *(Bullet**)GetListItem(&bm->ActiveBullets, i);
+        Bullet* b = (Bullet*)GetListItem(&bm->ActiveBullets, i);
 
         if(b != NULL)
         {

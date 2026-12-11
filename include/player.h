@@ -6,11 +6,12 @@
 /// @brief Struct that defines the player
 typedef struct
 {
-    Entity* entity;
-    float fireRate;
+    Entity entity;
+    float FireRate;
     float __timeToShoot;
     bool IsShooting;
     Sound shootSound;
+    int health;
 } Player;
 
 /// @brief Creates a new Player

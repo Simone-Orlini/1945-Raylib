@@ -15,7 +15,7 @@ typedef struct
 } BulletManager;
 
 
-void InitBulletManager(BulletManager* bulletManager, int bulletCount);
+void InitBulletManager(BulletManager* bm, int bulletCount, Vector2 bulletDirection, float bulletSpeed);
 // Bullet* PopBullet(BulletManager* bulletManager);
 // bool PushBullet(BulletManager* bulletManager, Bullet* b);
 Bullet* BulletManagerActivateBullet(BulletManager* bulletManager);

@@ -6,8 +6,8 @@
 
 typedef struct Enemy
 {
-    Entity* entity;
-    float fireRate;
+    Entity Entity;
+    float FireRate;
     float __timeToShoot;
     bool IsShooting;
 } Enemy;

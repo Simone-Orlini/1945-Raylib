@@ -5,30 +5,38 @@
 #include "IdManager.h"
 #include "entity.h"
 
-Entity* CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Color color)
+Entity CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Color color)
 {
+    Entity newEntity = {0};
+    newEntity.pivot = (Vector2){0.5f, 0.5f};
     Rectangle collider = (Rectangle){
-        startPosition.x,
-        startPosition.y,
+        startPosition.x - dimensions.x * newEntity.pivot.x,
+        startPosition.y - dimensions.y * newEntity.pivot.y,
         dimensions.x,
         dimensions.y,
     };
 
-    Entity* newEntity = malloc(sizeof(Entity));
-
-    newEntity->id = GetEntityId();
-    newEntity->pivot = (Vector2){0.5f, 0.5f};
-    newEntity->direction = (Vector2){0, 0};
-    newEntity->position = (Vector2){startPosition.x, startPosition.y};
-    newEntity->dimensions = dimensions;
-    newEntity->halfWidth = dimensions.x * 0.5f;
-    newEntity->halfHeight = dimensions.y * 0.5f;
-    newEntity->speed = speed;
-    newEntity->collider = collider;
-    newEntity->color = color;
-    newEntity->__hasTexture = false;
+    newEntity.id = GetEntityId();
+    newEntity.direction = (Vector2){0, 0};
+    newEntity.position = (Vector2){startPosition.x, startPosition.y};
+    newEntity.dimensions = dimensions;
+    newEntity.halfWidth = dimensions.x * 0.5f;
+    newEntity.halfHeight = dimensions.y * 0.5f;
+    newEntity.speed = speed;
+    newEntity.collider = collider;
+    newEntity.color = color;
+    newEntity.__hasTexture = false;
 
     return newEntity;
+}
+
+/// @brief 
+/// @param e 
+/// @return 
+Vector2 calculateDrawPosition(Entity* e)
+{
+    // Maybe there is a better way to do this then to calculate the pivot offset ¯\_(ツ)_/¯
+    return (Vector2){e->position.x - (e->dimensions.x * e->pivot.x), e->position.y - (e->dimensions.y * e->pivot.y)};
 }
 
 void AssignTextureCoords(Entity* e, Vector2 coords)
@@ -67,6 +75,8 @@ bool ChangeEntityPivot(Entity* e, Vector2 newPivot)
 
     e->pivot = newPivot;
     e->position = (Vector2){e->position.x + e->dimensions.x * newPivot.x, e->position.y + e->dimensions.y * newPivot.y};
+    e->collider.x = e->position.x + e->dimensions.x * newPivot.x;
+    e->collider.y = e->position.y + e->dimensions.y * newPivot.y;
 
     return true;
 }
@@ -80,15 +90,11 @@ void UpdateEntity(Entity* e)
 
     e->position.x += dir.x * e->speed * deltaTime;
     e->position.y += dir.y * e->speed * deltaTime;
-}
 
-/// @brief 
-/// @param e 
-/// @return 
-Vector2 calculateDrawPosition(Entity* e)
-{
-    // Maybe there is a better way to do this then to calculate the pivot offset ¯\_(ツ)_/¯
-    return (Vector2){e->position.x - (e->dimensions.x * e->pivot.x), e->position.y - (e->dimensions.y * e->pivot.y)};
+    Vector2 hitboxPos = calculateDrawPosition(e);
+
+    e->collider.x = hitboxPos.x;
+    e->collider.y = hitboxPos.y;
 }
 
 /// @brief Draws a rectangle (for now) of the dimensions, position and color of the Entity that has been passed in
@@ -96,30 +102,32 @@ Vector2 calculateDrawPosition(Entity* e)
 /// 
 void DrawEntity(Entity* e)
 {
+    Vector2 drawPosition = calculateDrawPosition(e);
     if(!e->__hasTexture)
     {
-        Vector2 drawPosition = calculateDrawPosition(e);
         DrawRectangle(drawPosition.x, drawPosition.y, e->dimensions.x, e->dimensions.y, e->color);
         return;
     }
 
     Rectangle atlasRect = (Rectangle){e->textureCoords.x, e->textureCoords.y, e->dimensions.x, e->dimensions.y};
     Texture2D drawText = *GetAtlas();
-    DrawTextureRec(drawText, atlasRect, calculateDrawPosition(e), WHITE);
+    DrawTextureRec(drawText, atlasRect, drawPosition, WHITE);
+    DrawEntityHitbox(e);
 }
 
 void DrawEntityHitbox(Entity* e)
 {
-    Vector2 drawPosition = calculateDrawPosition(e);
-    DrawRectangleLines(drawPosition.x, drawPosition.y, e->dimensions.x, e->dimensions.y, RED);
+    DrawRectangleLines(e->collider.x, e->collider.y, e->collider.width, e->collider.height, RED);
 }
 
 /**
- * Frees the memory allocated by the passed entity
+ * Destroys the passed entity
  * @param e Entity to destroy
  */
 void DestroyEntity(Entity* e)
 {
     printf("Unloaded entity %d from memory\n", e->id);
-    free(e);
+    e->collider = (Rectangle){0};
+    e->id = -1;
+    e->position = (Vector2){0, 0};
 }

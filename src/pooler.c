@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <string.h>
 #include "pooler.h"
 
 void InitPooler(Pooler* p, int poolSize, size_t elSize)
@@ -14,7 +15,7 @@ void InitPooler(Pooler* p, int poolSize, size_t elSize)
 
 void* getElement(Pooler* p, int index)
 {
-    if(index < 0 || index > p->TotalElements) return NULL;
+    if(index < 0 || index > p->TotalElements - 1) return NULL;
     return (uint8_t*)p->Elements + index * p->ItemSize;
 }
 
@@ -40,7 +41,7 @@ void* PopPoolElement(Pooler* p)
 bool PushPoolElement(Pooler* p, void* el)
 {
     if(p->AvailableElements == p->TotalElements || el == NULL) return false;
-    
+
     setElement(p, el, p->AvailableElements);
     ++p->AvailableElements;
 

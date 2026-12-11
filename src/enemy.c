@@ -9,16 +9,18 @@
 void InitEnemy(Enemy* e, int moveSpeed, int fireRate, Vector2 dimensions)
 {
     Vector2 startPosition = (Vector2){0, 0};
-    e->entity = CreateEntity(moveSpeed, startPosition, dimensions, BLACK);
+    e->Entity = CreateEntity(moveSpeed, startPosition, dimensions, BLACK);
     EnemyRandomizePosition(e);
-    e->fireRate = fireRate;
-    AssignTextureCoords(e->entity, (Vector2){4, 4});
-    e->entity->direction = (Vector2){0, 1};
+    e->FireRate = fireRate;
+    AssignTextureCoords(&e->Entity, (Vector2){4, 4});
+    e->Entity.direction = (Vector2){0, 1};
+    e->__timeToShoot = 0;
+    e->IsShooting = false;
 }
 
 void UpdateEnemy(Enemy* e)
 {
-    UpdateEntity(e->entity);
+    UpdateEntity(&e->Entity);
 
     if(e->__timeToShoot > 0)
     {
@@ -26,35 +28,34 @@ void UpdateEnemy(Enemy* e)
     }
     else
     {
-        // puts("SHOOT!");
         e->IsShooting = true;
     }
 }
 
 void EnemyShoot(Enemy* e, Bullet* b)
 {
-    e->IsShooting = false;
     if(e->__timeToShoot <= 0)
     {
-        Vector2 shootPosition = (Vector2){e->entity->position.x, e->entity->position.y - (e->entity->dimensions.y * e->entity->pivot.y)};
+        e->IsShooting = false;
+        Vector2 shootPosition = (Vector2){e->Entity.position.x, e->Entity.position.y - (e->Entity.dimensions.y * e->Entity.pivot.y)};
         ShootBullet(b, shootPosition);
-        e->__timeToShoot = e->fireRate;        
+        e->__timeToShoot = e->FireRate;
     }
 }
 
 void EnemyRandomizePosition(Enemy* e)
 {
-    int randX = ClampInt(rand() % GetScreenWidth(), GetScreenWidth() - e->entity->halfWidth, e->entity->halfWidth);
-    int y = -e->entity->dimensions.y;
-    e->entity->position = (Vector2){randX, y};
+    int randX = ClampInt(rand() % GetScreenWidth(), GetScreenWidth() - e->Entity.dimensions.x, e->Entity.dimensions.x);
+    int y = -e->Entity.dimensions.y;
+    e->Entity.position = (Vector2){randX, y};
 }
 
 void DrawEnemy(Enemy* e)
 {
-    DrawEntity(e->entity);
+    DrawEntity(&e->Entity);
 }
 
 void DestroyEnemy(Enemy* e)
 {
-    DestroyEntity(e->entity);
+    DestroyEntity(&e->Entity);
 }

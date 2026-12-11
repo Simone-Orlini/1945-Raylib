@@ -15,6 +15,7 @@ typedef struct EnemyManager
 } EnemyManager;
 
 void InitEnemyManager(EnemyManager* em, int enemyCount);
+void EnemyManagerCheckCollisions(EnemyManager* em, List* playerBullets);
 void EnemyManagerUpdate(EnemyManager* em);
 void EnemyManagerDraw(EnemyManager* em);
 
