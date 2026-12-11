@@ -47,8 +47,8 @@ int main(void)
     // Audio
     Music soundtrack = LoadMusicStream("assets/audio/background.mp3");
     soundtrack.looping = true;
-    // SetMusicVolume(soundtrack, 0.2f);
-    // PlayMusicStream(soundtrack);
+    SetMusicVolume(soundtrack, 0.2f);
+    PlayMusicStream(soundtrack);
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
@@ -72,7 +72,7 @@ int main(void)
         UpdatePlayer(&player);
         EnemyManagerUpdate(&enemyManager);
         BulletManagerUpdate(&playerBulletManager);
-        // UpdateMusicStream(soundtrack);
+        UpdateMusicStream(soundtrack);
 
         // Collisions
         EnemyManagerCheckBulletCollisions(&enemyManager, &playerBulletManager.ActiveBullets);
