@@ -2,16 +2,22 @@
 #define PLAYER_H
 
 #include "entity.h"
+#include "raylib.h"
+#include "list.h"
+#include "enemy.h"
 
 /// @brief Struct that defines the player
 typedef struct
 {
-    Entity entity;
+    Entity Entity;
     float FireRate;
     float __timeToShoot;
+    float __invincibilityTimer;
+    float Invicibility;
+    bool IsInvincible;
     bool IsShooting;
-    Sound shootSound;
-    int health;
+    Sound ShootSound;
+    int Health;
 } Player;
 
 /// @brief Creates a new Player
@@ -30,6 +36,16 @@ void HandlePlayerInput(Player* p);
 /// @param p 
 /// @param b 
 void PlayerShoot(Player* p, Bullet* b);
+
+/// @brief 
+/// @param p 
+/// @param enemies 
+void PlayerCheckEnemyCollision(Player* p, List* enemies);
+
+/// @brief 
+/// @param p 
+/// @param enemyBullets 
+void PlayerCheckBulletCollision(Player* p, List* enemyBullets);
 
 /// @brief Updates the player
 /// @param p Player to update

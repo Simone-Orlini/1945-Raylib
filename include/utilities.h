@@ -1,7 +1,9 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-#include "entity.h"
+#include "raylib.h"
+
+typedef struct Entity Entity;
 
 /// @brief Struct that contains the entities that have collided
 typedef struct Collision

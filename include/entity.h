@@ -2,8 +2,7 @@
 #define ENTITY_H
 
 #include "raylib.h"
-
-typedef struct Collision Collision;
+#include "utilities.h"
 
 typedef struct Entity
 {

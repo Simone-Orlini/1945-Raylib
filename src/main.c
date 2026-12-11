@@ -27,10 +27,10 @@ int main(void)
     Player player;
     InitPlayer(&player, 300, (Vector2){screenWidth * 0.5f, screenHeight * 0.8f}, (Vector2){61, 44}, 0.2f);
     puts("Initialized player");
-    AssignTextureCoords(&player.entity, (Vector2){6.f, 411.f});
+    AssignTextureCoords(&player.Entity, (Vector2){6.f, 411.f});
     
     EnemyManager enemyManager;
-    InitEnemyManager(&enemyManager, 1);
+    InitEnemyManager(&enemyManager, 20);
     puts("Initialized enemy manager");
 
     WorldGenerator worldGen;
@@ -40,7 +40,7 @@ int main(void)
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
 
-    GenerateWorld(&worldGen, 32, 64, 200);
+    GenerateWorld(&worldGen, 32, 64, 100);
 
     puts("Generated world");
 
@@ -75,7 +75,9 @@ int main(void)
         // UpdateMusicStream(soundtrack);
 
         // Collisions
-        EnemyManagerCheckCollisions(&enemyManager, &playerBulletManager.ActiveBullets);
+        EnemyManagerCheckBulletCollisions(&enemyManager, &playerBulletManager.ActiveBullets);
+        PlayerCheckBulletCollision(&player, &enemyManager.BulletPool.ActiveBullets);
+        PlayerCheckEnemyCollision(&player, &enemyManager.ActiveEnemies);
 
         // Draw
         //----------------------------------------------------------------------------------

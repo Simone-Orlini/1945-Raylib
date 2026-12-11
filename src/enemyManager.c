@@ -13,7 +13,7 @@ void InitEnemyManager(EnemyManager* em, int enemyCount)
     for(int i = 0; i < enemyCount; ++i)
     {
         Enemy e = {0};
-        InitEnemy(&e, 100, 1, (Vector2){32, 32});
+        InitEnemy(&e, 150, 1, (Vector2){32, 32});
         PushPoolElement(&em->EnemyPool, &e);
     }
 
@@ -42,7 +42,7 @@ void EnemyManagerDeactivateEnemy(EnemyManager* em, int index)
     // printf("Removed enemy, new list length: %zu\n", em->ActiveEnemies.length);
 }
 
-void EnemyManagerCheckCollisions(EnemyManager* em, List* playerBullets)
+void EnemyManagerCheckBulletCollisions(EnemyManager* em, List* playerBullets)
 {
     int activeEnemies = em->ActiveEnemies.length;
     int activeBullets = playerBullets->length;
@@ -88,11 +88,11 @@ void EnemyManagerUpdate(EnemyManager* em)
         if(e->IsShooting)
         {
             Bullet* b = BulletManagerActivateBullet(&em->BulletPool);
-            printf("Bullet id: %d\n", b->Entity.id);
+            // printf("Bullet id: %d\n", b->Entity.id);
             if(b != NULL)
             {
                 EnemyShoot(e, b);
-                printf("Enemy %d shoot!\n", e->Entity.id);
+                // printf("Enemy %d shoot!\n", e->Entity.id);
             }
         }
 
