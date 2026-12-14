@@ -18,11 +18,14 @@ typedef struct Entity
     Color color;
     Rectangle collider;
     bool __hasTexture;
+    bool flipH;
+    bool flipV;
 } Entity;
 
 Entity CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Color color);
 void AssignTextureCoords(Entity* entity, Vector2 coords);
 bool CheckEntityCollision(Entity* entity, Entity* other, Collision* col);
+void EntityFlipTexture(Entity* e, bool flipH, bool flipV);
 void UpdateEntity(Entity* entity);
 void DrawEntity(Entity* entity);
 void DrawEntityHitbox(Entity* entity);

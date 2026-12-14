@@ -37,7 +37,7 @@ void EnemyShoot(Enemy* e, Bullet* b)
     if(e->__timeToShoot <= 0)
     {
         e->IsShooting = false;
-        Vector2 shootPosition = (Vector2){e->Entity.position.x, e->Entity.position.y - (e->Entity.dimensions.y * e->Entity.pivot.y)};
+        Vector2 shootPosition = (Vector2){e->Entity.position.x, e->Entity.position.y + (e->Entity.dimensions.y * e->Entity.pivot.y)};
         ShootBullet(b, shootPosition);
         e->__timeToShoot = e->FireRate;
     }

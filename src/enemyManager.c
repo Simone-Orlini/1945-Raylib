@@ -92,7 +92,7 @@ void EnemyManagerUpdate(EnemyManager* em)
             if(b != NULL)
             {
                 EnemyShoot(e, b);
-                // printf("Enemy %d shoot!\n", e->Entity.id);
+                // printf("Enemy %d shoot! Bullet position: {%f, %f}\n", e->Entity.id, b->Entity.position.x, b->Entity.position.y);
             }
         }
 
@@ -114,6 +114,8 @@ void EnemyManagerDraw(EnemyManager* em)
     {
         DrawEnemy(GetListItem(&em->ActiveEnemies, i));
     }
+
+    BulletManagerDraw(&em->BulletPool);
 }
 
 void DestroyEnemyManager(EnemyManager* em)

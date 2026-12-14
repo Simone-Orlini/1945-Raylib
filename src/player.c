@@ -66,13 +66,17 @@ void PlayerCheckBulletCollision(Player* p, List* enemyBullets)
 {
     int bulletsLen = enemyBullets->length;
 
+    // printf("Bullets length: %d\n", bulletsLen);
+
     if(bulletsLen <= 0) return;
 
-    for(int i = bulletsLen - 1; i >= bulletsLen; ++i)
+    for(int i = bulletsLen - 1; i <= bulletsLen; ++i)
     {
         Bullet* b = GetListItem(enemyBullets, i);
         Collision coll = {0};
         bool result = CheckEntityCollision(&p->Entity, &b->Entity, &coll);
+
+        // printf("Player-bullet collision result: %d\n", result);
 
         if(result)
         {

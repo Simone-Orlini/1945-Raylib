@@ -81,6 +81,12 @@ bool ChangeEntityPivot(Entity* e, Vector2 newPivot)
     return true;
 }
 
+void EntityFlipTexture(Entity* e, bool flipH, bool flipV)
+{
+    e->flipH = flipH;
+    e->flipV = flipV;
+}
+
 /// @brief Updates the entity position by it's direction and speed
 /// @param e Entity to update
 void UpdateEntity(Entity* e)
@@ -109,7 +115,10 @@ void DrawEntity(Entity* e)
         return;
     }
 
-    Rectangle atlasRect = (Rectangle){e->textureCoords.x, e->textureCoords.y, e->dimensions.x, e->dimensions.y};
+    float xDim = e->flipH ? -e->dimensions.x : e->dimensions.x;
+    float yDim = e->flipV ? -e->dimensions.y : e->dimensions.y;
+
+    Rectangle atlasRect = (Rectangle){e->textureCoords.x, e->textureCoords.y, xDim, yDim};
     Texture2D drawText = *GetAtlas();
     DrawTextureRec(drawText, atlasRect, drawPosition, WHITE);
     DrawEntityHitbox(e);
