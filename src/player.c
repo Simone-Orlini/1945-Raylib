@@ -21,6 +21,8 @@ void InitPlayer(Player* p, float moveSpeed, Vector2 startPosition, Vector2 dimen
     p->IsShooting = false;
     SetSoundVolume(p->ShootSound, 0.1f);
     p->Health = 3;
+
+    SetEntityOwner(&p->Entity, p);
 }
 
 void HandlePlayerInput(Player* p)

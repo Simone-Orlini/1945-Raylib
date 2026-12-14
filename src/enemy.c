@@ -16,6 +16,8 @@ void InitEnemy(Enemy* e, int moveSpeed, int fireRate, Vector2 dimensions)
     e->Entity.direction = (Vector2){0, 1};
     e->__timeToShoot = 0;
     e->IsShooting = false;
+
+    SetEntityOwner(&e->Entity, e);
 }
 
 void UpdateEnemy(Enemy* e)

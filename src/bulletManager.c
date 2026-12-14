@@ -12,7 +12,8 @@ void InitBulletManager(BulletManager* bm, int bulletCount, Vector2 bulletDirecti
     
     for(int i = 0; i < bulletCount; ++i)
     {
-        Bullet b = InitBullet(bulletSpeed, bulletDirection, (Vector2){11, 22});
+        Bullet b;
+        InitBullet(&b, bulletSpeed, bulletDirection, (Vector2){11, 22});
 
         if(bulletDirection.y > 0)
         {

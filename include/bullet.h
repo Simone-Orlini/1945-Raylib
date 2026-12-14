@@ -10,9 +10,9 @@ typedef struct
 
 } Bullet;
 
-Bullet InitBullet(float speed, Vector2 direction, Vector2 dimensions);
-void UpdateBullet(Bullet* b);
-void ShootBullet(Bullet* b, Vector2 position);
-void DestroyBullet(Bullet* b);
+void InitBullet(Bullet* bullet, float speed, Vector2 direction, Vector2 dimensions);
+void UpdateBullet(Bullet* bullet);
+void ShootBullet(Bullet* bullet, Vector2 position);
+void DestroyBullet(Bullet* bullet);
 
 #endif // BULLET_H

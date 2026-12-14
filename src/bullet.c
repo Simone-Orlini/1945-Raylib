@@ -4,14 +4,13 @@
 #include "entity.h"
 #include "bullet.h"
 
-Bullet InitBullet(float speed, Vector2 direction, Vector2 dimensions)
+void InitBullet(Bullet* b, float speed, Vector2 direction, Vector2 dimensions)
 {
-    Bullet b = {0};
-    b.Entity = CreateEntity(speed, (Vector2){0, 0}, dimensions, RED);
-    b.Entity.direction = direction;
-    b.IsShot = false;
-    AssignTextureCoords(&b.Entity, (Vector2){47, 176});
-    return b;
+    b->Entity = CreateEntity(speed, (Vector2){0, 0}, dimensions, RED);
+    b->Entity.direction = direction;
+    b->IsShot = false;
+    AssignTextureCoords(&b->Entity, (Vector2){47, 176});
+    SetEntityOwner(&b->Entity, b);
 }
 
 void ShootBullet(Bullet* b, Vector2 position)

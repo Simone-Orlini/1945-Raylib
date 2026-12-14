@@ -26,8 +26,14 @@ Entity CreateEntity(float speed, Vector2 startPosition, Vector2 dimensions, Colo
     newEntity.collider = collider;
     newEntity.color = color;
     newEntity.__hasTexture = false;
+    newEntity.owner = NULL;
 
     return newEntity;
+}
+
+void SetEntityOwner(Entity* e, void* owner)
+{
+    e->owner = owner;
 }
 
 /// @brief 
