@@ -20,7 +20,7 @@ void NewList(List* newList, size_t itemSize)
 /// @return The item stored at that index
 void* GetListItem(List* list, unsigned int index)
 {
-    if(index < 0 || index > list->length) return NULL;
+    if(index < 0 || index >= list->length) return NULL;
     return (uint8_t*)list->items + index * list->itemSize;
 }
 

@@ -1,8 +1,7 @@
-#include <stdlib.h>
 #include <stdio.h>
 #include "utilities.h"
 
-UtilityData utilityData;
+static UtilityData utilityData;
 
 void InitAtlas(const char* atlasPath)
 {

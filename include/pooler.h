@@ -1,7 +1,9 @@
 #ifndef POOLER_H
 #define POOLER_H
 
-typedef struct Pooler
+#include "stdbool.h"
+
+typedef struct
 {
     void* Elements;
     int AvailableElements;

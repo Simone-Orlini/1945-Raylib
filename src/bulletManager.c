@@ -50,7 +50,7 @@ void BulletManagerDeactivateBullet(BulletManager* bm, int index)
 void BulletManagerUpdate(BulletManager* bm)
 {
     int bulletsToUpdate = bm->ActiveBullets.length;
-    for(int i = 0; i < bulletsToUpdate; ++i)
+    for(int i = bulletsToUpdate; i >= 0; --i)
     {
         Bullet* b = (Bullet*)GetListItem(&bm->ActiveBullets, i);
 

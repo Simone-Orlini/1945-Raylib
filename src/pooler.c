@@ -13,13 +13,13 @@ void InitPooler(Pooler* p, int poolSize, size_t elSize)
     p->ItemSize = elSize;
 }
 
-void* getElement(Pooler* p, int index)
+static void* getElement(Pooler* p, int index)
 {
     if(index < 0 || index > p->TotalElements - 1) return NULL;
     return (uint8_t*)p->Elements + index * p->ItemSize;
 }
 
-void setElement(Pooler* p, void* item, int index)
+static void setElement(Pooler* p, void* item, int index)
 {
     if(index < 0 || index > p->TotalElements - 1) return;
     uint8_t* destination = (uint8_t*)p->Elements + (index * p->ItemSize);

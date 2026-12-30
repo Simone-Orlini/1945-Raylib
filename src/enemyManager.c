@@ -1,57 +1,50 @@
-#include <stdio.h>
 #include <stdlib.h>
 #include "raylib.h"
 #include "enemyManager.h"
 #include "bullet.h"
 #include "utilities.h"
+#include "pooler.h"
+#include "manager.h"
+#include "enemy.h"
 
 void InitEnemyManager(EnemyManager* em, int enemyCount)
 {
-    InitPooler(&em->EnemyPool, enemyCount, sizeof(Enemy));
-    em->TotalEnemies = enemyCount;
+    InitManager(&em->manager, enemyCount, sizeof(Enemy));
 
     for(int i = 0; i < enemyCount; ++i)
     {
         Enemy e = {0};
         InitEnemy(&e, 150, 1, (Vector2){32, 32});
-        PushPoolElement(&em->EnemyPool, &e);
+        PushPoolElement(&em->manager.Items, &e);
     }
 
-    NewList(&em->ActiveEnemies, sizeof(Enemy));
     InitBulletManager(&em->BulletPool, enemyCount * 10, (Vector2){0, 1}, 200);
 }
 
 Enemy* EnemyManagerActivateEnemy(EnemyManager* em)
 {
-    Enemy* enemy = (Enemy*)PopPoolElement(&em->EnemyPool);
-    
-    if(enemy == NULL) return NULL;
-
-    AddListItem(&em->ActiveEnemies, enemy);
-    // printf("Added new enemy, new list length: %zu\n", em->ActiveEnemies.length);
-    return (Enemy*)GetListItem(&em->ActiveEnemies, em->ActiveEnemies.length - 1);
+    Enemy* e = (Enemy*)ManagerActivateItem(&em->manager);
+    if(e == NULL) return NULL;
+    return e;
 }
 
 void EnemyManagerDeactivateEnemy(EnemyManager* em, int index)
 {
-    Enemy* e = (Enemy*)GetListItem(&em->ActiveEnemies, index);
+    Enemy* e = ManagerDeactivateItem(&em->manager, index);
     if(e == NULL) return;
     EnemyRandomizePosition(e);
-    PushPoolElement(&em->EnemyPool, e);
-    RemoveListItem(&em->ActiveEnemies, index);
-    // printf("Removed enemy, new list length: %zu\n", em->ActiveEnemies.length);
 }
 
 void EnemyManagerCheckBulletCollisions(EnemyManager* em, List* playerBullets)
 {
-    int activeEnemies = em->ActiveEnemies.length;
+    int activeEnemies = em->manager.ActiveItems.length;
     int activeBullets = playerBullets->length;
     
     if(activeBullets <= 0 || activeEnemies <= 0) return;
 
     for(int i = activeEnemies - 1; i >= 0; --i)
     {
-        Enemy* e = GetListItem(&em->ActiveEnemies, i);
+        Enemy* e = GetListItem(&em->manager.ActiveItems, i);
         for(int j = 0; j < activeBullets; ++j)
         {
             Bullet* b = GetListItem(playerBullets, j);
@@ -60,7 +53,6 @@ void EnemyManagerCheckBulletCollisions(EnemyManager* em, List* playerBullets)
 
             if(result)
             {
-                puts("Collision detected!");
                 b->IsShot = false;
                 EnemyManagerDeactivateEnemy(em, i);
                 break;
@@ -78,10 +70,12 @@ void EnemyManagerUpdate(EnemyManager* em)
         EnemyManagerActivateEnemy(em);
     }
 
-    int enemiesToUpdate = em->ActiveEnemies.length;
+    UpdateManager(&em->manager, UpdateEnemy);
+
+    int enemiesToUpdate = em->manager.ActiveItems.length;
     for(int i = enemiesToUpdate - 1; i >= 0; --i)
     {
-        Enemy* e = (Enemy*)GetListItem(&em->ActiveEnemies, i);
+        Enemy* e = (Enemy*)GetListItem(&em->manager.ActiveItems, i);
         
         if(e == NULL) continue;
 
@@ -96,8 +90,6 @@ void EnemyManagerUpdate(EnemyManager* em)
             }
         }
 
-        UpdateEnemy(e);
-
         if(e->Entity.position.y > GetScreenHeight() + e->Entity.dimensions.y)
         {
             EnemyManagerDeactivateEnemy(em, i);
@@ -110,35 +102,12 @@ void EnemyManagerUpdate(EnemyManager* em)
 
 void EnemyManagerDraw(EnemyManager* em)
 {
-    for(int i = 0; i < em->ActiveEnemies.length; ++i)
-    {
-        DrawEnemy(GetListItem(&em->ActiveEnemies, i));
-    }
-
+    DrawManager(&em->manager, DrawEnemy);
     BulletManagerDraw(&em->BulletPool);
 }
 
 void DestroyEnemyManager(EnemyManager* em)
 {
-    Enemy* enemy;
-    while((enemy = (Enemy*)PopPoolElement(&em->EnemyPool)) != NULL)
-    {
-        if(enemy != NULL)
-        {
-            DestroyEnemy(enemy);
-        }
-    }
-
-    for(int i = 0; i < em->ActiveEnemies.length; ++i)
-    {
-        Enemy* e = (Enemy*)GetListItem(&em->ActiveEnemies, i);
-
-        if(e != NULL)
-        {
-            DestroyEnemy(e);
-        }
-    }
-
-    DestroyPool(&em->EnemyPool);
-    DestroyList(&em->ActiveEnemies);
+    DestroyManager(&em->manager, DestroyEnemy);
+    DestroyBulletManager(&em->BulletPool);
 }

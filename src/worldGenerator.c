@@ -58,6 +58,11 @@ void UpdateWorld(WorldGenerator* wg)
     for(int i = 0; i < wg->islands.length; ++i)
     {
         UpdateIsland(GetListItem(&wg->islands, i));
+
+        if(((Island*)GetListItem(&wg->islands, i))->position.y > GetScreenHeight())
+        {
+            RemoveListItem(&wg->islands, i);
+        }
     }
 }
 

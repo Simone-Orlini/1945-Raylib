@@ -13,10 +13,10 @@ if(WIN32)
     add_custom_command(
         TARGET 1945 POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_SOURCE_DIR}/lib/raylib.dll"
+            "${CMAKE_SOURCE_DIR}/lib/win/raylib.dll"
             "$<TARGET_FILE_DIR:1945>/raylib.dll"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_SOURCE_DIR}/lib/raylibdll.lib"
+            "${CMAKE_SOURCE_DIR}/lib/win/raylibdll.lib"
             "$<TARGET_FILE_DIR:1945>/raylibdll.lib"
     )
 elseif(UNIX AND NOT APPLE)

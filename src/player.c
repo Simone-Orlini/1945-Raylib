@@ -16,7 +16,7 @@ void InitPlayer(Player* p, float moveSpeed, Vector2 startPosition, Vector2 dimen
     p->FireRate = fireRate;
     p->ShootSound = LoadSound("assets/audio/Laser_Shoot27.wav");
     p->__timeToShoot = 0;
-    p->Invicibility = 3.0f;
+    p->Invincibility = 3.0f;
     p->__invincibilityTimer = 0;
     p->IsInvincible = false;
     p->IsShooting = false;
@@ -48,17 +48,15 @@ void PlayerCheckEnemyCollision(Player* p, List* enemies)
 
     for(int i = enemiesLen - 1; i >= 0; ++i)
     {
-        Bullet* b = GetListItem(enemies, i);
+        Enemy* e = GetListItem(enemies, i);
         Collision coll = {0};
-        bool result = CheckEntityCollision(&p->Entity, &b->Entity, &coll);
+        bool result = CheckEntityCollision(&p->Entity, &e->Entity, &coll);
 
         if(result)
         {
             --p->Health;
             p->IsInvincible = true;
-            p->__invincibilityTimer = p->Invicibility;
-            puts("Player hit!");
-            printf("Invincibility: %d", p->IsInvincible);
+            p->__invincibilityTimer = p->Invincibility;
         }
 
         return;
@@ -86,8 +84,7 @@ void PlayerCheckBulletCollision(Player* p, List* enemyBullets)
             --p->Health;
             b->IsShot = false;
             p->IsInvincible = true;
-            p->__invincibilityTimer = p->Invicibility;
-            puts("Player hit!");
+            p->__invincibilityTimer = p->Invincibility;
         }
 
         return;
@@ -123,7 +120,6 @@ void PlayerShoot(Player* p, Bullet* b)
     if(p->__timeToShoot <= 0)
     {
         Vector2 shootPosition = (Vector2){p->Entity.position.x, p->Entity.position.y - (p->Entity.dimensions.y * p->Entity.pivot.y)};
-        // printf("Shoot position: {%f, %f}\n", shootPosition.x, shootPosition.y);
         ShootBullet(b, shootPosition);
         p->__timeToShoot = p->FireRate;
         p->IsShooting = false;

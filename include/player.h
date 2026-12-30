@@ -13,7 +13,7 @@ typedef struct
     float FireRate;
     float __timeToShoot;
     float __invincibilityTimer;
-    float Invicibility;
+    float Invincibility;
     bool IsInvincible;
     bool IsShooting;
     Sound ShootSound;

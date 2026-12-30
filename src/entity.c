@@ -39,7 +39,7 @@ void SetEntityOwner(Entity* e, void* owner)
 /// @brief 
 /// @param e 
 /// @return 
-Vector2 calculateDrawPosition(Entity* e)
+static Vector2 calculateDrawPosition(Entity* e)
 {
     // Maybe there is a better way to do this then to calculate the pivot offset ¯\_(ツ)_/¯
     return (Vector2){e->position.x - (e->dimensions.x * e->pivot.x), e->position.y - (e->dimensions.y * e->pivot.y)};
@@ -127,7 +127,6 @@ void DrawEntity(Entity* e)
     Rectangle atlasRect = (Rectangle){e->textureCoords.x, e->textureCoords.y, xDim, yDim};
     Texture2D drawText = *GetAtlas();
     DrawTextureRec(drawText, atlasRect, drawPosition, WHITE);
-    DrawEntityHitbox(e);
 }
 
 void DrawEntityHitbox(Entity* e)

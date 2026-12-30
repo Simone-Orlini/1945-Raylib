@@ -10,13 +10,17 @@
 #include "worldGenerator.h"
 #include "enemyManager.h"
 
-int main(void)
+// DEFINES
+#define SCREEN_WIDTH 640
+#define SCREEN_HEIGHT 480
+
+int main(int argc, char** argv)
 {
     // Initialization
     //--------------------------------------------------------------------------------------
     srand(time(NULL));
-    const int screenWidth = 800;
-    const int screenHeight = 450;
+    const int screenWidth = SCREEN_WIDTH;
+    const int screenHeight = SCREEN_HEIGHT;
 
     InitWindow(screenWidth, screenHeight, "Window c:");
     InitAudioDevice();
@@ -77,7 +81,7 @@ int main(void)
         // Collisions
         EnemyManagerCheckBulletCollisions(&enemyManager, &playerBulletManager.ActiveBullets);
         PlayerCheckBulletCollision(&player, &enemyManager.BulletPool.ActiveBullets);
-        PlayerCheckEnemyCollision(&player, &enemyManager.ActiveEnemies);
+        PlayerCheckEnemyCollision(&player, &enemyManager.manager.ActiveItems);
 
         // Draw
         //----------------------------------------------------------------------------------
@@ -102,7 +106,12 @@ int main(void)
     DestroyWorldGenerator(&worldGen);
     puts("Destroy atlas");
     FreeAtlas();
+    puts("Destroyed enemy manager");
+    DestroyEnemyManager(&enemyManager);
+    puts("Unloaded soundtrack");
     UnloadMusicStream(soundtrack);
+    puts("Closed audio device");
+    CloseAudioDevice();
 
     // De-Initialization
     //--------------------------------------------------------------------------------------
